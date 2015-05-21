@@ -1,4 +1,4 @@
-## I get `500 Can't connect to taxosaurus.org:80 (timeout)` when I run `smrt taxize`. What now?
+## I get connection errors when I run `smrt taxize`. What now?
 
 The `smrt taxize` command connects to a remote web service called [TaxoSaurus](http://taxosaurus.org/), which performs taxonomic name resolution. Occasionally this service throws an error, which looks something like this:
 
