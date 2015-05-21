@@ -1,0 +1,5 @@
+## How do I increase resources (RAM, CPU) for my virtual machine?
+
+To change resources for your VM it has to be powered off. To do this, open VirtualBox, right click on the icon for the SUPERSMART VM (which is called something like 'supersmart-vagrant_default_xyz'), and from the menu select 'Close > Power off'. Then click the 'Settings' button at the top of the window. A popup window will open. Select the 'System' tab. Under 'Motherboard', move the slider to assign more RAM. You probably want to stay in the green zone, i.e. don't assign so much RAM that your host computer starts struggling. Under 'Processor', move the slider to assign more CPUs, if you have them. Click 'OK' to close the popup, and click the 'Start' button to reboot the VM.
+
+When you are logged back in on the VM (i.e. `vagrant ssh`), launch the SUPERSMART configuration with `smrt-config`. Move the cursor down to the line that says `NODES=4` and change the value to match the number of processors you assigned in VirtualBox. To exit the configuration utility, click `ctrl+x`, then `Y`, then just hit enter to save the config file.
