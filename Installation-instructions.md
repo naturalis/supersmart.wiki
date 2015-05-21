@@ -53,8 +53,7 @@ If the `vagrant up` command finished without errors, you are ready to log on to 
 vagrant ssh 
 ```
 
-Logging into the guest machine on WINDOWS
-=========================================
+## Logging into the guest machine on WINDOWS
 
 Please note that an ssh client is not installed by default on Windows 
 systems. In order to log on to the virtual Linux guest machine, you 
