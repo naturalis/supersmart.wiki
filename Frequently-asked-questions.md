@@ -13,3 +13,17 @@ We have noticed that the `vagrant box update` functionality doesn't always work 
 2. If you are planning to do a re-install in the same folder where you did your previous install (the "install folder"), make sure that that folder is completely empty: both the old Vagrantfile in that folder, and the hidden subfolder `.vagrant` must be deleted. If you have trouble deleting hidden subfolders, just back up whatever data you had in there, remove the entire install folder and create a new one.
 
 3. In your clean install folder, issue the same commands as for a fresh install: `vagrant init Naturalis/supersmart` and then `vagrant up`.
+
+## I get logged out from `vagrant ssh`. What do I do?
+
+SSH connections can be lost for a variety of reasons depending on how your host machine is configured, so there is no single fix for this. However, to make sure that at least your long-running analysis continues even if the connection is lost, put `nohup` in front of the command you want to run, and `&` after it. For example:
+
+    nohup smrt bbinfer -b 100 -i examl &
+
+When you do this, you will get two messages: 
+
+1. Some numbers get printed, e.g. `[2] 2406`. 
+
+2. The message: `nohup: ignoring input and appending output to ‘nohup.out’`. 
+
+The second number that is printed (in this example, 2406) is the process ID of your job. You can see if this job is still running by issuing the `top` command. Meanwhile, all logging messages that normally are printed to the terminal now end up in a log file called `nohup.out`. You can inspect this file, for example by checking once in a while with `tail nohup.out`, which prints the last ten lines of the file, whether the final "DONE" message has been printed yet for this job. 
