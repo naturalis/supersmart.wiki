@@ -3,3 +3,13 @@
 To change resources for your VM it has to be powered off. To do this, open VirtualBox, right click on the icon for the SUPERSMART VM (which is called something like 'supersmart-vagrant_default_xyz'), and from the menu select 'Close > Power off'. Then click the 'Settings' button at the top of the window. A popup window will open. Select the 'System' tab. Under 'Motherboard', move the slider to assign more RAM. You probably want to stay in the green zone, i.e. don't assign so much RAM that your host computer starts struggling. Under 'Processor', move the slider to assign more CPUs, if you have them. Click 'OK' to close the popup, and click the 'Start' button to reboot the VM.
 
 When you are logged back in on the VM (i.e. `vagrant ssh`), launch the SUPERSMART configuration with `smrt-config`. Move the cursor down to the line that says `NODES=4` and change the value to match the number of processors you assigned in VirtualBox. To exit the configuration utility, click `ctrl+x`, then `Y`, then just hit enter to save the config file.
+
+## How do I do a clean re-install?
+
+We have noticed that the `vagrant box update` functionality doesn't always work correctly. If you are running an old version of the VM it is for now therefore best to do a clean re-install. This involves three steps:
+
+1. Vagrant needs to purge all local copies that it has of the VM. This is done by issuing `vagrant box remove Naturalis/supersmart`. If you have multiple old versions of the VM, vagrant will notice this and warn you to be explicit about which version you want to remove. Remove all of them.
+
+2. If you are planning to do a re-install in the same folder where you did your previous install (the "install folder"), make sure that that folder is completely empty: both the old Vagrantfile in that folder, and the hidden subfolder `.vagrant` must be deleted. If you have trouble deleting hidden subfolders, just back up whatever data you had in there, remove the entire install folder and create a new one.
+
+3. In your clean install folder, issue the same commands as for a fresh install: `vagrant init Naturalis/supersmart` and then `vagrant up`.
