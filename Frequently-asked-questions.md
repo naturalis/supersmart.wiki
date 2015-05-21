@@ -1,3 +1,12 @@
+## I get `500 Can't connect to taxosaurus.org:80 (timeout)` when I run `smrt taxize`. What now?
+
+The `smrt taxize` command connects to a remote web service called [TaxoSaurus](http://taxosaurus.org/), which performs taxonomic name resolution. Occasionally this service throws an error, which looks something like this:
+
+    ERROR: http://taxosaurus.org/submit?query=Acanthocereus_pentagonus%20 - 500 Can't connect to taxosaurus.org:80 (timeout)
+    WARN: couldn't resolve name Acanthocereus_pentagonus
+
+Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly.
+
 ## How can I exchange data between the SUPERSMART environment running on the virtual machine and my computer? 
 
 To exchange data between the virtual machine and your host computer (e.g. to upload data or to retrieve your analysis results), all you have to do is to copy files to or from the `/vagrant/` directory on the virtual machine. All files present in this directory are accessible on your host computer in the directory in which you issued the commands `vagrant init` and `vagrant up` to start the virtual machine. Example: If you want to copy a file myfossils.tsv to the virtual machine - which was created in the directory `~/my-supersmart/` - place the file in that directory, as `~/my-supersmart/myfossils.tsv`. Logging onto the virtual machine (vagrant ssh), you can then acces the file as `/vagrant/myfossils.tsv`.
