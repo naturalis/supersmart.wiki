@@ -52,3 +52,18 @@ If the `vagrant up` command finished without errors, you are ready to log on to 
 ```bash
 vagrant ssh 
 ```
+
+Logging into the guest machine on WINDOWS
+=========================================
+
+Please note that an ssh client is not installed by default on Windows 
+systems. In order to log on to the virtual Linux guest machine, you 
+need to download and run an ssh client, e.g. 'putty'; you will find
+a download link at http://www.putty.org/ . Putty does not require any 
+installation steps, you can just double click on the downloaded file 
+and a dialog window will open asking you for the connection details. 
+In the field 'Hostname (or IP address)', enter: `127.0.0.1`
+In the field "Port", enter: `2222` and press 'Open'. A command prompt 
+will open and ask you for a user name and password. For both, username 
+and password, enter 'vagrant' to log in.
+
