@@ -1,3 +1,7 @@
+# `smrt`
+
+## Taxize
+
 ##### I get connection errors when I run `smrt taxize`. What now?
 
 The `smrt taxize` command connects to a remote web service called [TaxoSaurus](http://taxosaurus.org/), which performs taxonomic name resolution. Occasionally this service throws an error, which looks something like this:
@@ -6,6 +10,12 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
     WARN: couldn't resolve name Acanthocereus_pentagonus
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly.
+
+##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
+
+There are some name duplications (for instance taxon *Eleutherodactylus*) in the NCBI taxonomy database, and if such a taxon is input to `smrt taxize`, SUPERSMART does not know which one to choose from the database. Most of the time this will have no effect, since these are nested higher-level taxon (e.g. a genus and a subgenus). However, we have in the past encountered duplicate species names in different domains. It is therefore useful to check the taxa file produced by `smrt taxize` (by dafault `species.tsv`) if the entry found is correct.
+
+# VirtualBox
 
 ##### How do I increase resources (RAM, CPU) for my virtual machine?
 
@@ -23,6 +33,8 @@ VirtualBox is a very complex and rapidly evolving product developed by the Oracl
 - The user [mailing list](https://lists.sourceforge.net/lists/listinfo/vbox-users-community) 
 - The VirtualBox [issue tracker](https://www.virtualbox.org/wiki/Bugtracker)
 - The IRC channel `#box` on Freenode. IRC provides a real-time chat environment for getting help. Note that the quality and availability of assistance depends largely on the time of day and who is currently active in the channel.
+
+# Vagrant
 
 ##### How can I exchange data between the SUPERSMART environment running on the virtual machine and my computer? 
 
@@ -62,6 +74,3 @@ are specifically related to `vagrant` commands, such as launching and shutting d
 - the community mailing list [vagrant-up](http://groups.google.com/group/vagrant-up)
 - the Vagrant [issue tracker](https://github.com/mitchellh/vagrant/issues)
 - the IRC channel `#vagrant` on Freenode. IRC provides a real-time chat environment for getting help. Note that the quality and availability of assistance depends largely on the time of day and who is currently active in the channel.
-
-##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
-There are some name duplications (for instance taxon *Eleutherodactylus*) in the NCBI taxonomy database, and if such a taxon is input to `smrt taxize`, SUPERSMART does not know which one to choose from the database. Most of the time this will have no effect, since these are nested higher-level taxon (e.g. a genus and a subgenus). However, we have in the past encountered duplicate species names in different domains. It is therefore useful to check the taxa file produced by `smrt taxize` (by dafault `species.tsv`) if the entry found is correct.
