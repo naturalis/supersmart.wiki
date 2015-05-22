@@ -40,3 +40,14 @@ When you do this, you will get two messages:
 2. The message: `nohup: ignoring input and appending output to ‘nohup.out’`. 
 
 The second number that is printed (in this example, 2406) is the process ID of your job. You can see if this job is still running by issuing the `top` command. Meanwhile, all logging messages that normally are printed to the terminal now end up in a log file called `nohup.out`. You can inspect this file, for example by checking once in a while with `tail nohup.out`, which prints the last ten lines of the file, whether the final "DONE" message has been printed yet for this job. 
+
+##### I have some other issue with Vagrant, what do I do?
+
+Unfortunately we don't have the resources or expertise to address all issues that might arise with Vagrant, which 
+is a very large and rapidly evolving software project (much larger than SUPERSMART). For problems you have that
+are specifically related to `vagrant` commands, such as launching and shutting down the VM, logging in and out, synchronizing folders, try any of these resources:
+
+- the Vagrant documentation at [docs.vagrantup.com](http://docs.vagrantup.com/)
+- the community mailing list [vagrant-up](http://groups.google.com/group/vagrant-up)
+- the Vagrant [issue tracker](https://github.com/mitchellh/vagrant/issues)
+- the IRC channel `#vagrant` on Freenode. IRC provides a real-time chat environment for getting help. Note that the quality and availability of assistance depends largely on the time of day and who is currently active in the channel.
