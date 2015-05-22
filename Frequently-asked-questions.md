@@ -2,6 +2,10 @@
 
 ## Taxize
 
+##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
+
+In some cases, the same name occurs multiple times in the NCBI taxonomy database. For instance the taxon name *Eleutherodactylus*, both used for the nested genus ([8380](http://www.ncbi.nlm.nih.gov/taxonomy/8380)) and subgenus ([228650](http://www.ncbi.nlm.nih.gov/taxonomy/228650)). In addition, there are cases of true homonyms, such as the plant genus [Aotus](http://www.ncbi.nlm.nih.gov/taxonomy/114498) and the animal genus [Aotus](http://www.ncbi.nlm.nih.gov/taxonomy/9504). If such a name is input to `smrt taxize`, SUPERSMART does not know which one to choose from the database. Most of the time this will have no effect, since these are nested higher-level taxa (e.g. a genus and a subgenus). However, we have in the past encountered duplicate species names in different domains. It is therefore useful to check the taxa file produced by `smrt taxize` (by dafault `species.tsv`) if the entry found is correct.
+
 ##### I get connection errors when I run `smrt taxize`. What now?
 
 The `smrt taxize` command connects to a remote web service called [TaxoSaurus](http://taxosaurus.org/), which performs taxonomic name resolution. Occasionally this service throws an error, which looks something like this:
@@ -10,10 +14,6 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
     WARN: couldn't resolve name Acanthocereus_pentagonus
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly.
-
-##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
-
-In some cases, the same name occurs multiple times in the NCBI taxonomy database. For instance the taxon name *Eleutherodactylus*, both used for the nested genus ([8380](http://www.ncbi.nlm.nih.gov/taxonomy/8380)) and subgenus ([228650](http://www.ncbi.nlm.nih.gov/taxonomy/228650)). In addition, there are cases of true homonyms, such as the plant genus [Aotus](http://www.ncbi.nlm.nih.gov/taxonomy/114498) and the animal genus [Aotus](http://www.ncbi.nlm.nih.gov/taxonomy/9504). If such a name is input to `smrt taxize`, SUPERSMART does not know which one to choose from the database. Most of the time this will have no effect, since these are nested higher-level taxa (e.g. a genus and a subgenus). However, we have in the past encountered duplicate species names in different domains. It is therefore useful to check the taxa file produced by `smrt taxize` (by dafault `species.tsv`) if the entry found is correct.
 
 # VirtualBox
 
