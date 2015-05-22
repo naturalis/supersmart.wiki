@@ -1,6 +1,4 @@
-# **Installation**
-
-## **The SUPERSMART virtual research environment**
+### **The SUPERSMART virtual research environment**
 
 The SUPERSMART pipeline requires many different software and analysis tools, of which some of them are not trivial to install. Therefore, SUPERSMART and all its dependencies can be installed automatically as a virtual research environment, downloadable as a *virtual machine*. One can think of a virtual machine as a *guest* computer with its own operating system, which is running on and is accessible from your *host* computer. This ensures that SUPERSMART always runs under similar conditions, regardless of the operating system (e.g. Windows, Linux, MacOS) you are running the guest on.
 
@@ -11,7 +9,7 @@ To run SUPERSMART on its virtual machine, two prerequisites are necessary:
 Once you have installed the newest versions of VirtualBox and Vagrant, you can proceed to install the ready-made virtual machine.
 
 
-## **Installing and running the SUPERSMART virtual machine**
+### **Installing and running the SUPERSMART virtual machine**
 
 First of all, you will have to open a command-line window. This program to open is called *Command Prompt* or *PowerShell* on Windows and *Terminal* on Mac OS X. Linux users should be familiar with the command-line. We will now create a directory (folder) in which the virtual machine will be installed by typing the command:
 
@@ -53,7 +51,7 @@ If the `vagrant up` command finished without errors, you are ready to log on to 
 vagrant ssh 
 ```
 
-## Logging into the guest machine on WINDOWS
+### Logging into the guest machine on WINDOWS
 
 Please note that an ssh client is not installed by default on Windows 
 systems. In order to log on to the virtual Linux guest machine, you 
