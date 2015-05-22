@@ -7,15 +7,26 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly.
 
-##### How can I exchange data between the SUPERSMART environment running on the virtual machine and my computer? 
-
-To exchange data between the virtual machine and your host computer (e.g. to upload data or to retrieve your analysis results), all you have to do is to copy files to or from the `/vagrant/` directory on the virtual machine. All files present in this directory are accessible on your host computer in the directory in which you issued the commands `vagrant init` and `vagrant up` to start the virtual machine. Example: If you want to copy a file myfossils.tsv to the virtual machine - which was created in the directory `~/my-supersmart/` - place the file in that directory, as `~/my-supersmart/myfossils.tsv`. Logging onto the virtual machine (vagrant ssh), you can then acces the file as `/vagrant/myfossils.tsv`.
-
 ##### How do I increase resources (RAM, CPU) for my virtual machine?
 
 To change resources for your VM it has to be _powered off_. When you are ready to do so, issue `vagrant halt` on the host. Then, open VirtualBox, and click on the icon for the SUPERSMART VM (which is called something like 'supersmart-vagrant_default_xyz'). Click the 'Settings' button at the top of the window. A popup window will open. Select the 'System' tab. Under 'Motherboard', move the slider to assign more RAM. You probably want to stay in the green zone, i.e. don't assign so much RAM that your host computer starts struggling. Under 'Processor', move the slider to assign more CPUs, if you have them. Click 'OK' to close the popup, and restart the VM with `vagrant up`.
 
 When you are logged back in on the VM (i.e. `vagrant ssh`), launch the SUPERSMART configuration with `smrt-config`. Move the cursor down to the line that says `NODES=4` and change the value to match the number of processors you assigned in VirtualBox. To exit the configuration utility, click `ctrl+x`, then `Y`, then just hit enter to save the config file.
+
+##### I have an issue with VirtualBox, what do I do?
+
+VirtualBox is a very complex and rapidly evolving product developed by the Oracle corporation. We unfortunately don't have the resources to address all the issues you might encounter with it. The following resources might be of use to you:
+
+- The VirtualBox [user manual](https://www.virtualbox.org/manual/UserManual.html), especially the [troubleshooting and FAQ section](https://www.virtualbox.org/manual/ch12.html)
+- VirtualBox [HOWTos and tutorials](https://www.virtualbox.org/wiki/User_HOWTOS)
+- The community [forums](http://forums.virtualbox.org/)
+- The user [mailing list](https://lists.sourceforge.net/lists/listinfo/vbox-users-community) 
+- The VirtualBox [issue tracker](https://www.virtualbox.org/wiki/Bugtracker)
+- The IRC channel `#box` on Freenode. IRC provides a real-time chat environment for getting help. Note that the quality and availability of assistance depends largely on the time of day and who is currently active in the channel.
+
+##### How can I exchange data between the SUPERSMART environment running on the virtual machine and my computer? 
+
+To exchange data between the virtual machine and your host computer (e.g. to upload data or to retrieve your analysis results), all you have to do is to copy files to or from the `/vagrant/` directory on the virtual machine. All files present in this directory are accessible on your host computer in the directory in which you issued the commands `vagrant init` and `vagrant up` to start the virtual machine. Example: If you want to copy a file myfossils.tsv to the virtual machine - which was created in the directory `~/my-supersmart/` - place the file in that directory, as `~/my-supersmart/myfossils.tsv`. Logging onto the virtual machine (vagrant ssh), you can then acces the file as `/vagrant/myfossils.tsv`.
 
 ##### How do I do a clean re-install?
 
