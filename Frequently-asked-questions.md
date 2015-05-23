@@ -16,6 +16,17 @@ of SUPERSMART, and so on. You can override any variable in the configuration fil
 
     export SUPERSMART_MSA_TOOL=muscle
 
+##### What is `Error in tempfile() using template /tmp/XXXXXXXXXX`?
+
+I get the following error:
+
+    Error in tempfile() using template /tmp/XXXXXXXXXX: Have exceeded the maximum number of attempts (1000) to open temp file/dir at /vagrant/supersmart/lib/Bio/SUPERSMART/App/smrt/Command/Consense.pm line 66.
+
+This happens sometimes when a previous process didn't clean up the temporary files it created. Until we have
+developed a more elegant way to manage this it is perfectly safe and effective to do:
+
+    rm -rf /tmp/*
+
 ## Taxize
 
 ##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
