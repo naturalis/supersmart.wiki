@@ -4,8 +4,13 @@
 
 Whenever you come across mention of either short or long form command line arguments, here's how they work:
 
-- If the short argument takes a value, then the argument and the value are separated by a space. The argument is prefixed by a single '-'. Example: `smrt bbreroot -g Peperomia`
-- If the long argument takes a value, then the argument and the value are separated by an '=' sign. The argument is prefixed by two '--'. Equivalent to the short form example: `smrt bbreroot --outgroup=Peperomia`
+- If the short argument takes a value, then the argument and the value are separated by a space. The argument is prefixed by a single '-'. Example:
+ 
+    smrt bbreroot -g Peperomia
+
+- If the long argument takes a value, then the argument and the value are separated by an '=' sign. The argument is prefixed by two '--'. Equivalent to the short form example:
+ 
+    smrt bbreroot --outgroup=Peperomia
 
 This is a more or less standard convention for UNIX-like command line programs.
 
