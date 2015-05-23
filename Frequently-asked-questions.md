@@ -15,11 +15,15 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly. _If this happens for every single name your are attempting to resolve there must be something more serious going on: probably a bad network configuration on your VM or your host._
 
+<!--
+
 ## Align
 
 ##### How can I keep the explosion of alignment files in my working directory more organized?
 
 The `smrt align` step takes as an optional, additional argument (-d or --dirname) a directory name inside your working directory where alignments will be written. This directory will be created if it doesn't exist yet.
+
+-->
 
 # VirtualBox
 
