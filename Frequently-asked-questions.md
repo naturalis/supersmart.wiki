@@ -1,5 +1,21 @@
 # `smrt`
 
+##### How do the command line arguments work, I see short and long ones?
+
+Whenever you come across mention of either short or long form command line arguments, here's how they work:
+
+- If the short argument takes a value, then the argument and the value are separated by a space. The argument is prefixed by a single '-'. Example: `smrt bbreroot -g Peperomia`
+- If the long argument takes a value, then the argument and the value are separated by an '=' sign. The argument is prefixed by two '--'. Equivalent to the short form example: `smrt bbreroot --outgroup=Peperomia`
+
+This is a more or less standard convention for UNIX-like command line programs.
+
+##### How do I avoid having to edit the config file?
+
+There are good reasons why you might not want to edit the configuration file. For example, you may want to run multiple analyses at the same time, with different settings. Or, you are using some kind of multi-user install
+of SUPERSMART, and so on. You can override any variable in the configuration file by setting an environment variable with the same name as the variable in the configuration file, prefixed with `SUPERSMART_`. For example, to override which aligner you use (i.e. the variable `MSA_TOOL`) you would add something like this to your environment:
+
+    export SUPERSMART_MSA_TOOL=muscle
+
 ## Taxize
 
 ##### Running `smrt taxize`, I get the warning `WARN: found more than one taxon for name XXX`
