@@ -106,6 +106,12 @@ When you do this, you will get two messages:
 
 The second number that is printed (in this example, 2406) is the process ID of your job. You can see if this job is still running by issuing the `top` command. Meanwhile, all logging messages that normally are printed to the terminal now end up in a log file called `nohup.out`. You can inspect this file, for example by checking once in a while with `tail nohup.out`, which prints the last ten lines of the file, whether the final "DONE" message has been printed yet for this job. 
 
+##### `vagrant ssh` is timing out: I can't login. What do I do?
+
+Similar to the issue of getting logged out unexpectedly, there could be many reasons why this is happening so a
+one-size-fits-all solution doesn't exist. However, in a number of cases the reason is simply that the virtual 
+machine has decided it needs manual intervention during the booting stage. One way to find out whether that is the case is to start the virtual machine inside VirtualBox (i.e. by clicking the 'Start' button for the SUPERSMART VM). This should spawn a GUI window that you can interact with. If all is well the boot sequence will simply proceed to a login prompt, at which point `vagrant ssh` should work. If the boot sequence stalls before that by asking for user input you can provide this input in the VirtualBox window to see if that resolves the issue. _This can happen, for example, if the previous session didn't shut down correctly and now the boot sequence wants to know if you want to boot into "safe mode"._
+
 ##### I have some other issue with Vagrant, what do I do?
 
 Unfortunately we don't have the resources or expertise to address all issues that might arise with Vagrant, which 
