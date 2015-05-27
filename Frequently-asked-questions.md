@@ -1,5 +1,5 @@
 
-[VirtualBox](#VirtualBox)
+[VirtualBox](#virtualbox)
 
 # `smrt`
 
@@ -61,7 +61,7 @@ The `smrt align` step takes as an optional, additional argument (-d or --dirname
 -->
 
 VirtualBox
-==========
+----------
 
 ##### How do I increase resources (RAM, CPU) for my virtual machine?
 
