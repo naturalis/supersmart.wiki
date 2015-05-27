@@ -106,6 +106,10 @@ When you do this, you will get two messages:
 
 The second number that is printed (in this example, 2406) is the process ID of your job. You can see if this job is still running by issuing the `top` command. Meanwhile, all logging messages that normally are printed to the terminal now end up in a log file called `nohup.out`. You can inspect this file, for example by checking once in a while with `tail nohup.out`, which prints the last ten lines of the file, whether the final "DONE" message has been printed yet for this job. 
 
+##### I get the error `* The box 'Naturalis/supersmart' could not be found.` after issuing `vagrant up`
+
+This error occurs most likely because you have an outdated version of vagrant. Download the newest vagrant [here](http://www.vagrantup.com/downloads.html)
+
 ##### `vagrant ssh` is timing out: I can't login. What do I do?
 
 Similar to the issue of getting logged out unexpectedly, there could be many reasons why this is happening so a
