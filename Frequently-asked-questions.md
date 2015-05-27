@@ -60,7 +60,8 @@ The `smrt align` step takes as an optional, additional argument (-d or --dirname
 
 -->
 
-# VirtualBox
+VirtualBox
+==========
 
 ##### How do I increase resources (RAM, CPU) for my virtual machine?
 
