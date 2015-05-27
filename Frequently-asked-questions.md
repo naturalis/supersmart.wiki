@@ -1,6 +1,6 @@
-## By topic
-**[VirtualBox](#virtualbox)** 
-**[Vagrant](#vagrant)** 
+### By topic
+**[VirtualBox](#virtualbox)**   
+**[Vagrant](#vagrant)**   
 
 
 # `smrt`
