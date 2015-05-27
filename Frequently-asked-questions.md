@@ -1,8 +1,7 @@
 ### By topic
-[smrt](#smrt)   
-* [taxize](#taxize)  
-[VirtualBox](#virtualbox)   
-[Vagrant](#vagrant)   
+**[smrt](#smrt)**   
+**[VirtualBox](#virtualbox)**   
+**[Vagrant](#vagrant)**   
 
 
 # `smrt`
