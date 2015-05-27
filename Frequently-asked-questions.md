@@ -1,6 +1,6 @@
 ### By topic
 [smrt](#smrt)   
-*[taxize](#taxize)  
+* [taxize](#taxize)  
 [VirtualBox](#virtualbox)   
 [Vagrant](#vagrant)   
 
