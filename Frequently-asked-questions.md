@@ -1,5 +1,7 @@
 
 [VirtualBox](#virtualbox)
+[Vagrant](#vagrant)
+
 
 # `smrt`
 
