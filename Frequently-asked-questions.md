@@ -1,6 +1,6 @@
 
-[VirtualBox](#virtualbox) 
-[Vagrant](#vagrant) 
+* [VirtualBox](#virtualbox) 
+* [Vagrant](#vagrant) 
 
 
 # `smrt`
