@@ -120,8 +120,15 @@ This error occurs most likely because you have an outdated version of vagrant. D
 ##### `vagrant ssh` is timing out: I can't login. What do I do?
 
 Similar to the issue of getting logged out unexpectedly, there could be many reasons why this is happening so a
-one-size-fits-all solution doesn't exist. However, in a number of cases the reason is simply that the virtual 
-machine has decided it needs manual intervention during the booting stage. One way to find out whether that is the case is to start the virtual machine inside VirtualBox (i.e. by clicking the 'Start' button for the SUPERSMART VM). This should spawn a GUI window that you can interact with. If all is well the boot sequence will simply proceed to a login prompt, at which point `vagrant ssh` should work. If the boot sequence stalls before that by asking for user input you can provide this input in the VirtualBox window to see if that resolves the issue. _This can happen, for example, if the previous session didn't shut down correctly and now the boot sequence wants to know if you want to boot into "safe mode"._
+one-size-fits-all solution doesn't exist. The first thing to keep in mind is that vagrant starts its attempts to connect to the VM while it is still booting. For this reason, you can expect to see the following appear a few times until the booting process has completed, and this in itself is normal:
+
+    default: Warning: Connection timeout. Retrying...
+
+However, in some cases this doesn't resolve itself, as the booting process never completes. This can be because the virtual machine has decided it needs manual intervention during the booting stage. One way to find out whether that is the case is to start the virtual machine inside VirtualBox (i.e. by clicking the 'Start' button for the SUPERSMART VM). This should spawn a GUI window that you can interact with. If all is well the boot sequence will simply proceed to a login prompt, at which point `vagrant ssh` should work. If the boot sequence stalls before that by asking for user input you can provide this input in the VirtualBox window to see if that resolves the issue. _This can happen, for example, if the previous session didn't shut down correctly and now the boot sequence wants to know if you want to boot into "safe mode"._
+
+##### Vagrant gets stuck on `default: Warning: Authentication failure. Retrying...`. What do I do?
+
+Different from timeouts, this is an actual failure. It can occur during the boot sequence of `vagrant up`. Typically, you are able to break out of the boot sequence with `ctrl+c` and can then still login by issuing `vagrant ssh` afterwards, in which case you will be prompted for a password (which is "vagrant"). In other words, password-less SSH with public/private key pairs is failing. We have seen this happen on machines that already have some number of public/private SSH key pairs installed (in ~/.ssh on the host). The workaround has been to copy the public key of the _host_ (this was in ~/.ssh/id_rsa.pub) and use it to replace the contents of ~/.ssh/authorized_keys on the _guest_, which you should be able to access with password SSH. The last column of ~/.ssh/authorized_keys should be the user name, i.e. `vagrant` (and not whatever was previously in that column on the host).
 
 ##### I have some other issue with Vagrant, what do I do?
 
