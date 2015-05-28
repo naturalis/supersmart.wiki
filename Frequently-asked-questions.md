@@ -53,9 +53,18 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly. _If this happens for every single name your are attempting to resolve there must be something more serious going on: probably a bad network configuration on your VM or your host._
 
-<!--
-
 ## Align
+
+##### I am getting "out of memory" errors during `smrt align`. What do I do?
+
+These errors happen under the following combination of conditions: 
+- you are mining data that results in large candidate alignments because you are studying a a taxonomic group that has high sequence coverage;
+- you are using "mafft" as the multiple sequence alignment program;
+- you haven't assigned more RAM to your VM; 
+
+Assigning more resources to the VM is discussed in the section on [VirtualBox](#virtualbox). In addition, you might consider updating your configuration (`smrt-config`) to use a less memory-intensive alignment program, such as "muscle". 
+
+<!--
 
 ##### How can I keep the explosion of alignment files in my working directory more organized?
 
