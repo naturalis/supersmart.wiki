@@ -72,6 +72,12 @@ The `smrt align` step takes as an optional, additional argument (-d or --dirname
 
 -->
 
+## BBcalibrate
+
+##### What does `TreePL failed, reconsider your calibration points.` mean?
+
+The program that we use for tree calibration, [treePL](https://github.com/blackrim/treePL), is quite sensitive to the combinations of calibration points (i.e. fossils) that you feed into it: under some hard to predict circumstances the optimizer fails to arrive at good starting values after ten attempts. In these cases, some other combination of calibration points (e.g. fewer) is likely to work. Try removing some points from the fossil table and re-run `smrt bbcalibrate`.
+
 #VirtualBox
 
 
