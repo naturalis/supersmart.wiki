@@ -27,6 +27,7 @@ of SUPERSMART, and so on. You can override any variable in the configuration fil
 
     export SUPERSMART_MSA_TOOL=muscle
 
+<!--
 ##### What is `Error in tempfile() using template /tmp/XXXXXXXXXX`?
 
 I get the following error:
@@ -37,6 +38,7 @@ This happens sometimes when a previous process didn't clean up the temporary fil
 developed a more elegant way to manage this it is perfectly safe and effective to do:
 
     rm -rf /tmp/*
+-->
 
 ## Taxize
 
