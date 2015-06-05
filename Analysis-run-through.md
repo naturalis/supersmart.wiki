@@ -139,3 +139,40 @@ Specifies the output file. Default is `backbone-rerooted.dnd`.
 
 > ##### `-s`
 Smooths the placement of the root along the basal branch. The approach is to select a placement that most approximates the midpoint, such that the average root-to-tip path length is approximately equal for the taxa on both sides of the root.
+
+## `smrt bbcalibrate`
+
+Time-calibrates the rooted backbone tree(s) using treePL. Calibration points for this step are specified using a tab-separated spreadsheet such as [this](https://github.com/naturalis/supersmart/blob/master/examples/primates/fossils.tsv). You can make such a file for example in Excel or in a text editor, but make sure that:
+
+1. The separators really are tab characters, not something else.
+2. The line breaks are UNIX line breaks, not Windows or MacOS.
+
+The following columns are required, but may be used in any order:
+- `NFos` - a unique integer for every fossil
+- `FossilName` - a human readable name for the fossil	
+- `CrownvsStem` - whether the fossil is a `stem` or a `crown` fossil
+- `CalibratedTaxon` - which higher taxon the fossil belongs to	
+- `MinAge` - minimum age	
+- `MaxAge` - maximum age
+- `BestPracticeScore` - currently not used, but refers to the fossil vetting ranking used by [FossilCalibrations.org](http://fossilcalibrations.org)
+
+The location of your fossil spreadsheet must be provided on the command line, so at a minimum the command must be invoked like this:
+
+    smrt bbcalibrate -f <fossils>
+
+where `<fossils>` is the name of the spreadsheet file.
+
+*Note*: Once the [FossilCalibrations.org](http://fossilcalibrations.org) project makes available either a web service API or a data dump, this step will change accordingly, presumably to a version that provides (semi-)automated fossil harvesting functionality.
+
+#### _Optional_ arguments
+
+The following arguments may optionally be provided, _in addition to the mandatory `-f <fossils>` argument_.
+
+> ##### `-t <treefile>`
+Specifies the rerooted backbone tree file. Default is `backbone-rerooted.dnd`.
+
+> ##### `-s <supermatrix>`
+Specifies the supermatrix file. Default is `supermatrix.phy`.
+
+> ##### `-o <outfile>`
+Specifies the output tree file. Default is `chronogram.dnd`.
