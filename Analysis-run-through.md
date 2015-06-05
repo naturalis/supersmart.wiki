@@ -1,4 +1,6 @@
-A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh) follow these same steps.
+A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh) follow these same steps. 
+
+A typical run consists of a sequence of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. Each of these subcommands provides a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`.
 
 ## `smrt taxize`
 
