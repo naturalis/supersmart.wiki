@@ -10,7 +10,9 @@ where `<filename>` is the name of a text file that has on each line a species na
 
     smrt taxize -r <taxon>
 
-where `<taxon>` is a higher taxon name, such as _Primates_. Optionally, the following other arguments can be provided:
+where `<taxon>` is a higher taxon name, such as _Primates_. 
+
+#### _Optional_ arguments
 
 > ##### `-o <outfile>`
 Specifies a different name for the output spreadsheet. The default is `species.tsv`.
@@ -20,7 +22,9 @@ Specifies to which taxonomic rank to expand the higher taxon. Typically the defa
 
 ## `smrt classify`
 
-This step creates a Newick tree file that represents the taxonomy for the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. The following _optional_ arguments are available:
+This step creates a Newick tree file that represents the taxonomy for the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. 
+
+#### _Optional_ arguments
 
 > ##### `-i <infile>`
 Specifies a different name for the species spreadsheet. Default is `species.tsv`.
@@ -30,7 +34,9 @@ Specifies a different name for the output tree file. Default is `classification-
 
 ## `smrt align`
 
-This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the input species. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`. The following _optional_ arguments are available:
+This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the input species. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
+
+#### _Optional_ arguments
 
 > ##### `-i <infile>`
 Specifies a different name for the species spreadsheet. Default is `species.tsv`.
@@ -40,7 +46,9 @@ Specifies a different name for the output index file. Default is `aligned.txt`.
 
 ## `smrt orthologize`
 
-The alignments from the previous step consists of sets of sequences that have been clustered up to a certain higher taxonomic level (e.g. a genus or a family). It is of course possible that the same marker has been sequenced more broadly (e.g. among multiple genera or families). This step therefore assess which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files called `merged.txt`. The following _optional_ arguments are available:
+The alignments from the previous step consists of sets of sequences that have been clustered up to a certain higher taxonomic level (e.g. a genus or a family). It is of course possible that the same marker has been sequenced more broadly (e.g. among multiple genera or families). This step therefore assess which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files called `merged.txt`. 
+
+#### _Optional_ arguments
 
 > ##### `-i <infile>`
 To specify the location of the index file from the previous step. Default is `aligned.txt`.
@@ -60,7 +68,7 @@ These values can be specified in two ways:
 1. by editing the configuration file using the `smrt-config` command. This means that the newly updated value will be used by all subsequent runs.
 2. by setting environment variables, prefixed with `SUPERSMART_` (example: `SUPERSMART_BACKBONE_MAX_DISTANCE`).
 
-In addition, this step takes the following _optional_ command line arguments:
+#### _Optional_ arguments
 
 > ##### `-a <filename>`
 Specifies the index file for the orthologous clusters. Default is `merged.txt`.
