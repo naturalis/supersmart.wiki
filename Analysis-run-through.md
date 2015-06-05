@@ -113,3 +113,29 @@ Specifies the name of the output tree file. Default is `backbone.dnd`.
 
 > ##### `-x`
 Specifies that all intermediate files are to be cleaned up.
+
+## `smrt bbreroot`
+
+The tree(s) from the previous step are unrooted. As we are constructing time-calibrated species trees the trees must be rerooted. This step does this using one of two possible approaches:
+
+1. Using an outgroup. This outgroup can be a single species, a comma-separated list of species, or of higher taxa. For example, in the phylogeny of the Primates, the Strepsirrhini (lemurs, bush babies, and such) are the outgroup of the monkeys, apes and tarsiers. Therefore, this higher taxon can be used to root the tree. This approach of course requires some prior knowledge about what would be a good outgroup.
+2. Using the taxonomy. With this approach, the species spreadsheet is used to identify the rooting that minimizes the number of non-monophyletic higher taxa.
+
+Using either approach, the output is a Newick tree file with the rerooted tree(s) called `backbone-rerooted.tsv`.
+
+#### _Optional_ arguments
+
+> ##### `-t <filename>`
+Specifies the species spreadsheet. Default is `species.tsv`.
+
+> ##### `-b <filename>`
+Specifies the backbone tree file. Default is `backbone.dnd`.
+
+> ##### `-g <taxon1,taxon2,...>`
+Specifies outgroup taxa.
+
+> ##### `-o <outfile>`
+Specifies the output file. Default is `backbone-rerooted.dnd`.
+
+> ##### `-s`
+Smooths the placement of the root along the basal branch. The approach is to select a placement that most approximates the midpoint, such that the average root-to-tip path length is approximately equal for the taxa on both sides of the root.
