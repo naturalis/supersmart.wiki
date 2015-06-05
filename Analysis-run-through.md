@@ -26,7 +26,7 @@ Lastly, when running, each subcommand will issue a large stream of logging messa
 
 ## `smrt taxize`
 
-This step takes either a text file with a list of species names, or a higher taxon name provided as a command line argument, and performs taxonomic name resolution and expansion on it. The result is a tab separated spreadsheet where each row represents a species that has been resolved, and the columns give the higher taxa (genus, family, etc.) for this species. To run taxize on a file, do as follows:
+This step takes either a text file with a list of species names ([example](https://github.com/naturalis/supersmart/blob/master/examples/primates/names.txt)), or a higher taxon name provided as a command line argument, and performs taxonomic name resolution and expansion on it. The result is a tab separated spreadsheet where each row represents a species that has been resolved, and the columns give the higher taxa (genus, family, etc.) for this species ([example](https://github.com/naturalis/supersmart/blob/master/examples/primates/species.tsv)). To run taxize on a file, do as follows:
 
     smrt taxize -i <filename>
 
