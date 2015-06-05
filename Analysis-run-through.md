@@ -46,7 +46,7 @@ Specifies to which taxonomic rank to expand the higher taxon. Typically the defa
 
 ## `smrt classify`
 
-This step creates a Newick tree file that represents the taxonomy for the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. 
+This step creates a Newick tree file that represents the taxonomy implied by the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. 
 
 #### _Optional_ arguments
 
@@ -58,7 +58,7 @@ Specifies a different name for the output tree file. Default is `classification-
 
 ## `smrt align`
 
-This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the input species. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
+This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the taxa in the species spreadsheet. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
 
 #### _Optional_ arguments
 
@@ -70,7 +70,7 @@ Specifies a different name for the output index file. Default is `aligned.txt`
 
 ## `smrt orthologize`
 
-The alignments from the previous step consist of sets of sequences that have been clustered, by [the PhyLoTA pipeline](http://dx.doi.org/10.1080/10635150802158688), up to an algorithmically selected higher taxonomic level (e.g. a genus or a family): PhyLoTA cannot cluster all of GenBank simply because the number of pairwise comparisons would be too large. It is of course possible that the same marker has been sequenced more broadly across such clusters (e.g. among multiple genera or families). This step therefore assesses which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files, called `merged.txt`. 
+The alignments from the previous step consist of sets of sequences that have been clustered, by [the PhyLoTA pipeline](http://dx.doi.org/10.1080/10635150802158688), by all-versus-all BLAST searches of the sequences that belong to an algorithmically selected higher taxonomic level (e.g. a genus or a family). PhyLoTA cannot cluster all of GenBank simply because the number of pairwise comparisons would be too large. It is of course possible that the same marker has been sequenced more broadly across such clusters (e.g. among multiple genera or families). This step therefore assesses which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files, called `merged.txt`. 
 
 #### _Optional_ arguments
 
@@ -82,10 +82,10 @@ To specify the location of the output index file. Default is `merged.txt`
 
 ## `smrt bbmerge`
 
-This step merges the orthologous clusters into a supermatrix. Candidate clusters to merge into the supermatrix are filtered according to the following variables:
+This step merges the orthologous clusters into a supermatrix in PHYLIP format. Candidate clusters to merge into the supermatrix are filtered according to the following variables:
 
-- `BACKBONE_MAX_DISTANCE` defines the maximum average pairwise uncorrected distance across the candidate alignment. If a candidate is more divergent than that it is omitted. Reasonable values are probably in the range of 0.05 to 0.1.
-- `BACKBONE_MIN_COVERAGE` defines the minimum number of alignments that every species in the supermatrix must participate in. If this value is too high, too many alignments will be concatenated and the supermatrix will become too big to handle in the next steps. Reasonable values are in the range of 3 to 5.
+- `BACKBONE_MAX_DISTANCE` defines the threshold for the average pairwise uncorrected distance of the candidate alignment. If a candidate is more divergent than that it is omitted. Reasonable values are probably in the range of 0.05 to 0.1.
+- `BACKBONE_MIN_COVERAGE` defines the minimum number of alignments that every species in the supermatrix must participate in. If this value is too high, too many alignments will be concatenated and the supermatrix will become too big to handle in the next steps. Conversely, if this is too small, there will be too little transitive overlap between taxa. Reasonable values are in the range of 3 to 5.
 
 These values can be specified in two ways: 
 
@@ -111,7 +111,7 @@ Specifies the name for an output spreadsheet summarizing the selected exemplar t
 
 ## `smrt bbinfer`
 
-Constructs a backbone phylogeny using the supermatrix from the previous step. Three inference tools are available: `ExaML`, `ExaBayes` and `RAxML`. For the maximum-likelihood tools, a bootstrap analysis can be specified. The following variables are important:
+Constructs backbone phylogenies using the supermatrix from the previous step. Three inference tools are currently available: `ExaML`, `ExaBayes` and `RAxML`. For the maximum-likelihood tools ExaML and RAxML, a bootstrap analysis can be specified. The following variables are important:
 
 - For ExaML and RAxML, the substitution model can be specified using the variables `EXAML_MODEL` or `RAXML_MODEL`, respectively. These can be specified using `smrt-config` or by setting environment variables with the prefix `SUPERSMART_` (e.g. `SUPERSMART_EXAML_MODEL`).
 - For ExaBayes, the number of runs (`EXABAYES_NUMRUNS`), the number of chains (`EXABAYES_NUMCHAINS`) and the number of generations (`EXABAYES_NUMGENS`) can be specified.
@@ -140,12 +140,12 @@ Specifies that all intermediate files are to be cleaned up.
 
 ## `smrt bbreroot`
 
-The tree(s) from the previous step are unrooted. As we are constructing time-calibrated species trees the trees must be rerooted. This step does this using one of two possible approaches:
+The tree(s) from the previous step are unrooted. As we are constructing time-calibrated species trees the trees must be rooted. This step does this using one of two possible approaches:
 
 1. Using an outgroup. This outgroup can be a single species, a comma-separated list of species, or of higher taxa. For example, in the phylogeny of the Primates, the Strepsirrhini (lemurs, bush babies, and such) are the outgroup of the monkeys, apes and tarsiers. Therefore, this higher taxon can be used to root the tree. This approach of course requires some prior knowledge about what would be a good outgroup.
-2. Using the taxonomy. With this approach, the species spreadsheet is used to identify the rooting that minimizes the number of non-monophyletic higher taxa.
+2. Using taxonomy. With this approach, the species spreadsheet is used to identify the rooting that minimizes the number of non-monophyletic higher taxa.
 
-Using either approach, the output is a Newick tree file with the rerooted tree(s) called `backbone-rerooted.tsv`.
+Using either approach, the output is a Newick tree file with the rerooted tree(s) called `backbone-rerooted.dnd`.
 
 #### _Optional_ arguments
 
@@ -162,7 +162,7 @@ Specifies outgroup taxa.
 Specifies the output file. Default is `backbone-rerooted.dnd`
 
 > ##### `-s`
-Smooths the placement of the root along the basal branch. The approach is to select a placement that most approximates the midpoint, such that the average root-to-tip path length is approximately equal for the taxa on both sides of the root.
+Smooths the placement of the root along the basal branch. The approach is to select a placement that approximates the midpoint, such that the average root-to-tip path length is approximately equal for the taxa on both sides of the root.
 
 ## `smrt bbcalibrate`
 
@@ -175,7 +175,7 @@ The following columns are required, but may be used in any order:
 - `NFos` - a unique integer for every fossil
 - `FossilName` - a human readable name for the fossil	
 - `CrownvsStem` - whether the fossil is a `stem` or a `crown` fossil
-- `CalibratedTaxon` - which higher taxon the fossil belongs to	
+- `CalibratedTaxon` - which higher taxon node the fossil applies to	
 - `MinAge` - minimum age	
 - `MaxAge` - maximum age
 - `BestPracticeScore` - currently not used, but refers to the fossil vetting ranking used by [FossilCalibrations.org](http://fossilcalibrations.org)
@@ -196,7 +196,7 @@ The following arguments may optionally be provided, _in addition to the mandator
 Specifies the rerooted backbone tree file. Default is `backbone-rerooted.dnd`
 
 > ##### `-s <supermatrix>`
-Specifies the supermatrix file. Default is `supermatrix.phy`
+Specifies the supermatrix file, which is needed to compute the number of sites for the penalized likelihood algorithm. Default is `supermatrix.phy`
 
 > ##### `-o <outfile>`
 Specifies the output tree file. Default is `chronogram.dnd`
@@ -214,13 +214,13 @@ Specifies the input tree file. Default is `chronogram.dnd`
 Specifies the output tree file (NEXUS format). Default is `consensus.nex`.
 
 > ##### `-b <burnin>`
-Specifies the _fraction_ of burnin to omit. This option necessarily only applies to sets of trees that were generated in Bayesian analyses.
+Specifies the _fraction_ of burnin to omit. This option necessarily only applies to sets of trees that were generated in Bayesian analyses, by default this value is `0.0`, as that would apply to sets of bootstrapped trees.
 
 > ##### `-h <heights>`
 Specifies how to summarize node heights, compatible with syntax for TreeAnnotator, i.e. one of `keep`, `median`, `mean` or `ca`. Default is `ca`.
 
 > ##### `-l <limit>`
-Support threshold above which a node is included in the consensus. Default is `0.0`.
+Support threshold below which a node is collapsed in the consensus. Default is `0.0`, i.e. all bipartitions are included in the consensus irrespective of their support.
 
 > ##### `-s <fossils>`
 Specifies the fossil table file. If provided, the `FossilNames` are attached to their respective nodes, where possible.
@@ -232,8 +232,8 @@ Flag to indicate that the support values are posterior probabilities (and should
 
 Decomposes the backbone topology into monophyletic clades to be refined in clade-level analyses. For each of these clades, a directory named `cladeXXX` (where XXX is a unique integer) is created, in which candidate alignments are written. In addition, a tab-separated spreadsheet file - called `markers-clades.tsv` - is created that summarizes the selected markers. The selection process for these alignments is influenced by two variables:
 
-1. `CLADE_MAX_DISTANCE` specifies the maximum average pairwise uncorrected distance below which alignments are still selected (above this value they are assumed to be too saturated to be useful). Reasonable values appear to be around `0.1`, higher values would select more alignments.
-2. `CLADE_MIN_DENSITY` specifies the minimum fraction of the total species diversity of the clade above which alignments are selected. For example, a value of `0.5` selects all alignments that have sequence data for at least half of the taxa in the clade.
+1. `CLADE_MAX_DISTANCE` specifies a threshold for the average pairwise uncorrected distance below which alignments are still selected (above this value they are assumed to be too saturated - or possibly misaligned - to be useful). Reasonable values appear to be around `0.1`, higher values would select more alignments.
+2. `CLADE_MIN_DENSITY` specifies the minimum fraction of the total species diversity of the clade above which alignments are selected. For example, a value of `0.5` selects all alignments that have sequence data for at least half of the taxa in the clade. Higher values would result in more complete clades, but select fewer alignments.
 
 These variables can be set using `smrt-config` or as environment variables with the `SUPERSMART_` prefix.
 
@@ -243,7 +243,7 @@ These variables can be set using `smrt-config` or as environment variables with 
 Specifies the backbone tree file to decompose. Default is `consensus.nex`
 
 > ##### `-g`
-Attempt to automatically add outgroup from sister genus for each clade, if there is sufficient marker overlap between clades.
+Attempt to automatically add an outgroup from a sister genus for each clade, if there is sufficient marker overlap between clades.
 
 > ##### `-c <treefile>`
 Specifies the classification tree used for identifying possible outgroups (i.e. in combination with the `-g` argument). Default is `classification-tree.dnd`
@@ -256,18 +256,18 @@ Specifies the name for the output tab-separated spreadsheet that summarizes the 
 
 ## `smrt clademerge`
 
-The clade-level analyses are performed using [*BEAST](http://bodegaphylo.wikispot.org/*BEAST_tutorial). To this end, the candidate alignments from the previous step must be merged in such a way that it is clear to which species each selected sequence belongs (as there are multiple alignments, and multiple sequences per species in each alignment). As an intermediate format, this merged data is written as richly-annotated [NeXML](http://www.nexml.org). The maximum number of alignments that is selected is specified with the `CLADE_MAX_MARKERS` variable: all alignments are sorted by decreasing taxon coverage, and then the first `CLADE_MAX_MARKERS` are included in the merged data set.
+Clade-level analyses are performed using [*BEAST](http://bodegaphylo.wikispot.org/*BEAST_tutorial). To this end, the candidate alignments from the previous step must be merged in such a way that it is clear to which species each selected sequence belongs (as there are multiple alignments, and multiple sequences per species in each alignment). As an intermediate format, this merged data is written as richly-annotated [NeXML](http://www.nexml.org). The maximum number of alignments that is selected is specified with the `CLADE_MAX_MARKERS` variable: all alignments are sorted by decreasing taxon coverage, and then the first `CLADE_MAX_MARKERS` are included in the merged data set.
 
 #### _Optional_ arguments
 
 > ##### `-e`
-Specifies that the candidate alignments must be enriched with additional haplotypes. The number of haplotypes that is added is specified with the `CLADE_MAX_HAPLOTYPES` variable.
+Specifies that the candidate alignments must be enriched with additional haplotypes. The number of haplotypes that is added is specified with the `CLADE_MAX_HAPLOTYPES` variable. Assuming you intend to do a true multi-species, multi-locus coalescent, you would always provide this argument as otherwise only a single sequence would be selected for each species, resulting in a glorified gene tree.
 
 ## `smrt cladeinfer`
 
-Runs a *BEAST analysis for every clade identified in the preceding steps. The input files for *BEAST are generated by inserting values in a template file located in [$SUPERSMART_HOME/data/beast/starbeast.xml](https://github.com/naturalis/supersmart/blob/master/data/BEAST/starbeast.xml). This template consists for the most part of [BEAST XML](http://beast.bio.ed.ac.uk/beast-xml-reference) statements, with some additional template syntax (shown inside `[% square brackets %]`) for inserting the data. If you are familiar with editing such XML files you should be able to make sense out of the syntax. The defaults that are in the template appear to be reasonable for many cases, but you are encouraged to modify the template as you see fit.
+Runs a *BEAST analysis for every clade identified in the preceding steps. The input files for *BEAST are generated by inserting values in a template file located in [$SUPERSMART_HOME/data/beast/starbeast.xml](https://github.com/naturalis/supersmart/blob/master/data/BEAST/starbeast.xml). This template consists for the most part of [BEAST XML](http://beast.bio.ed.ac.uk/beast-xml-reference) statements, with some additional [template](http://www.template-toolkit.org) syntax (shown inside `[% square brackets %]`) for inserting the data. If you are familiar with editing BEAST XML files you should be able to make sense out of the syntax. The defaults that are in the template appear to be reasonable for many cases, but you are encouraged to modify the template as you see fit (please tell us about generally applicable improvements that can be made).
 
-This step takes the NeXML files generated in the previous step (named `cladeXXX/cladeXXX.xml`), reads in the data and inserts it in the template file to produce a file in *BEAST syntax (named `cladeXXX/cladeXXX-beast-in.xml`). Once it starts running the analysis on the *BEAST input file, beast will start logging parameters to the file `cladeXXX/cladeXXX.log`. It is strongly recommended that you track whether the parameters are converging to "hairy caterpillars" and you achieve sufficient ESS by using the [Tracer](http://beast.bio.ed.ac.uk/tracer) program. If for some clade it looks like an additional run would improve ESS you can append to your existing results by running:
+The `cladeinfer` step takes the NeXML files generated in the previous step (named `cladeXXX/cladeXXX.xml`), reads in the data and inserts it in the template file to produce a file in *BEAST syntax (named `cladeXXX/cladeXXX-beast-in.xml`). Once it starts running the analysis on the *BEAST input file, beast will start logging parameters to the file `cladeXXX/cladeXXX.log`. It is strongly recommended that you track whether the parameters are converging to "hairy caterpillars" and you achieve sufficient ESS by using the [Tracer](http://beast.bio.ed.ac.uk/tracer) program. If for some clade it looks like an additional run would improve ESS you can append to your existing results by running:
 
     smrt cladeinfer -n <generations> -a -x -b <burnin> -f <cladeXXX/cladeXXX.xml>
 
@@ -286,7 +286,7 @@ Logging frequency. Default is 1000.
 If provided, only the specified input NeXML file is analyzed, not all clades. This is useful for example if you want to rerun / expand the analysis for one clade, but not others.
 
 > ##### `-x`
-Specifies that previously generated *BEAST input files need to be rebuild. If this is not set, any already existing *BEAST files are re-used.
+Specifies that previously generated *BEAST input files need to be rebuild. If this is not set, any already existing *BEAST files are re-used. When appending new results to previous results, this flag always must be set, as the input files must be rebuild to specify new log and tree file names that don't overwrite existing ones (these new names are generated automatically).
 
 > ##### `-a`
 Specifies that results from the current analysis are to be appended to previously existing results. This is useful if you have not quite accomplished high enough ESS for all parameters and so you want to extend the chain.
@@ -295,7 +295,7 @@ Specifies that results from the current analysis are to be appended to previousl
 Specifies the fraction of burnin to omit from newly generated results before appending them to existing results.
 
 ## `smrt cladegraft`
-This, final, step grafts the clade-level analysis results onto the backbone topology. This results in a single, time-calibrated, ultrametric tree in NEXUS format with additional annotations as are understood by FigTree.
+This, final, step grafts the clade-level analysis results onto the backbone topology. This results in a single, time-calibrated, ultrametric tree in NEXUS format with additional annotations as are understood by, and viewable in, FigTree.
 
 #### _Optional_ arguments
 
