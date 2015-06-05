@@ -2,13 +2,13 @@ A typical SUPERSMART run consists at least of the steps described on this page, 
 
 A typical run consists of a series of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. Each of these subcommands provides a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`. 
 
-Each subcommand will also issue a large stream of logging messages, which are colored in the terminal window. Green and blue messages (informational and debugging, respectively) simply inform of the progress of the analysis. Yellow warning messages indicate recoverable issues, though make sure that you understand what the messages mean. Red error messages identify serious, non-recoverable issues.
-
 In the descriptions below, all _optional_ arguments are also described. For the most part these are names for input and output files. Unless you have good reasons it is probably best to go with these defaults because other subcommands downstream also assume them.
 
 The behavior of some commands is additionally influenced by certain variables (in ALL CAPS). These variables can be specified either for your entire SUPERSMART installation, or just for a specific run. To update a variable for your entire installation, run the `smrt-config` command, which opens an editor to update the configuration file [supersmart.ini](https://github.com/naturalis/supersmart/blob/master/conf/supersmart.ini). To update a variable for a specific run, you can set it as an environment variable with the `SUPERSMART_` prefix. For example, to change the number of parallel nodes that a certain command can use to 2 (by default this is `NODES=4`), do this:
 
     export SUPERSMART_NODES=2
+
+Lastly, when running, each subcommand will issue a large stream of logging messages, which are colored in the terminal window. Green and blue messages (informational and debugging, respectively) simply inform of the progress of the analysis. Yellow warning messages indicate recoverable issues, though make sure that you understand what the messages mean. Red error messages identify serious, non-recoverable issues.
 
 ## `smrt taxize`
 
