@@ -1,4 +1,4 @@
-A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primate](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh) follow these same steps.
+A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh) follow these same steps.
 
 ## `smrt taxize`
 
