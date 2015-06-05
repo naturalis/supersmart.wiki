@@ -286,7 +286,7 @@ Logging frequency. Default is 1000.
 If provided, only the specified input NeXML file is analyzed, not all clades. This is useful for example if you want to rerun / expand the analysis for one clade, but not others.
 
 > ##### `-x`
-Specifies that previously generated *BEAST input files need to be rebuild. If this is not set, any already existing *BEAST files are re-used. When appending new results to previous results, this flag always must be set, as the input files must be rebuild to specify new log and tree file names that don't overwrite existing ones (these new names are generated automatically).
+Specifies that previously generated *BEAST input files need to be rebuild. If this is not set, any already existing *BEAST files are re-used. When appending new results to previous results, this flag always must be set, as the input files must be rebuilt to specify new log and tree file names that don't overwrite existing ones (these new names are generated automatically).
 
 > ##### `-a`
 Specifies that results from the current analysis are to be appended to previously existing results. This is useful if you have not quite accomplished high enough ESS for all parameters and so you want to extend the chain.
