@@ -17,22 +17,41 @@ where `<taxon>` is a higher taxon name, such as _Primates_. Optionally, the foll
 
 ## `smrt classify`
 
-This step creates a Newick tree file that represents the taxonomy for the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. Optionally, the following arguments are available:
+This step creates a Newick tree file that represents the taxonomy for the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. The following _optional_ arguments are available:
 
 - `-i <infile>`, to specify a different name for the species spreadsheet. Default is `species.tsv`.
 - `-o <outfile>`, to specify a different name for the output tree file. Default is `classification-tree.dnd`.
 
 ## `smrt align`
 
-This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the input species. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`. Optionally, the following arguments are available:
+This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the input species. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`. The following _optional_ arguments are available:
 
 - `-i <infile>`, to specify a different name for the species spreadsheet. Default is `species.tsv`.
 - `-o <outfile>`, to specify a different name for the output index file. Default is `aligned.txt`.
 
 ## `smrt orthologize`
 
-The alignments from the previous step consists of sets of sequences that have been clustered up to a certain higher taxonomic level (e.g. a genus or a family). It is of course possible that the same marker has been sequenced more broadly (e.g. among multiple genera or families). This step therefore assess which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files called `merged.txt`. Optionally, the following arguments are available:
+The alignments from the previous step consists of sets of sequences that have been clustered up to a certain higher taxonomic level (e.g. a genus or a family). It is of course possible that the same marker has been sequenced more broadly (e.g. among multiple genera or families). This step therefore assess which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files called `merged.txt`. The following _optional_ arguments are available:
 
 - `-i <infile>`, to specify the location of the index file from the previous step. Default is `aligned.txt`.
 - `-o <outfile>`, to specify the location of the output index file. Default is `merged.txt`.
 
+## `smrt bbmerge`
+
+This step merges the orthologous clusters into a supermatrix. Candidate clusters to merge into the supermatrix are filtered according to the following variables:
+
+- `BACKBONE_MAX_DISTANCE` defines the maximum average pairwise uncorrected distance across the candidate alignment. If a candidate is more divergent than that it is omitted. Reasonable values are probably in the range of 0.05 to 0.1.
+- `BACKBONE_MIN_COVERAGE` defines the minimum number of alignments that every species in the supermatrix must participate in. If this value is too high, too many alignments will be concatenated and the supermatrix will become too big to handle in the next steps. Reasonable values are in the range of 3 to 5.
+
+These values can be specified in two ways: 
+
+1. by editing the configuration file using the `smrt-config` command. This means that the newly updated value will be used by all subsequent runs.
+2. by setting environment variables, prefixed with `SUPERSMART_` (example: `SUPERSMART_BACKBONE_MAX_DISTANCE`).
+
+In addition, this step takes the following _optional_ command line arguments:
+
+- `-a <filename>`, specifies the index file for the orthologous clusters. Default is `merged.txt`.
+- `-t <filename>`, specifies the species spreadsheet. Default is `species.tsv`.
+- `-o <outfile>`, specifies the supermatrix output file name. Default is `supermatrix.phy`.
+- `-i <taxon1,taxon2,...>`, specifies names of taxa present in the species spreadsheet that _must_ be included in the supermatrix, regardless their marker coverage. By default, exemplar taxa are selected algorithmically. 
+- `-m <filename>`, specifies the name for an output spreadsheet summarizing the selected exemplar taxa and markers. Default is `markers-backbone.tsv`.
