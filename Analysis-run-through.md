@@ -70,7 +70,7 @@ Specifies a different name for the output index file. Default is `aligned.txt`
 
 ## `smrt orthologize`
 
-The alignments from the previous step consists of sets of sequences that have been clustered up to a certain higher taxonomic level (e.g. a genus or a family). It is of course possible that the same marker has been sequenced more broadly (e.g. among multiple genera or families). This step therefore assess which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files called `merged.txt`. 
+The alignments from the previous step consist of sets of sequences that have been clustered, by [the PhyLoTA pipeline](http://dx.doi.org/10.1080/10635150802158688), up to an algorithmically selected higher taxonomic level (e.g. a genus or a family): PhyLoTA cannot cluster all of GenBank simply because the number of pairwise comparisons would be too large. It is of course possible that the same marker has been sequenced more broadly across such clusters (e.g. among multiple genera or families). This step therefore assesses which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files, called `merged.txt`. 
 
 #### _Optional_ arguments
 
