@@ -124,7 +124,7 @@ We have found that the defaults for these variables work reasonably well in most
 Specifies the name of the supermatrix. Default is `supermatrix.phy`
 
 > ##### `-t <treefile>`
-Specifies the name of the classification tree, whose polytomies will be randomly resolved to obtain a starting tree. Default is `classification-tree.dnd`.
+Specifies the name of the classification tree whose polytomies will be randomly resolved to obtain a starting tree. Default is `classification-tree.dnd`.
 
 > ##### `-i <inference tool>`
 Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`
