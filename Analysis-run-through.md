@@ -84,3 +84,32 @@ Specifies names of taxa present in the species spreadsheet that _must_ be includ
 
 > ##### `-m <filename>` 
 Specifies the name for an output spreadsheet summarizing the selected exemplar taxa and markers. Default is `markers-backbone.tsv`.
+
+## `smrt bbinfer`
+
+Constructs a backbone phylogeny using the supermatrix from the previous step. Three inference tools are available: `ExaML`, `ExaBayes` and `RAxML`. For the maximum-likelihood tools, a bootstrap analysis can be specified. The following variables are important:
+
+- For ExaML and RAxML, the substitution model can be specified using the variables `EXAML_MODEL` or `RAXML_MODEL`, respectively. These can be specified using `smrt-config` or by setting environment variables with the prefix `SUPERSMART_` (e.g. `SUPERSMART_EXAML_MODEL`).
+- For ExaBayes, the number of runs (`EXABAYES_NUMRUNS`), the number of chains (`EXABAYES_NUMCHAINS`) and the number of generations (`EXABAYES_NUMGENS`) can be specified.
+
+We have found that the defaults for these variables work reasonably well in most cases.
+
+#### _Optional_ arguments
+
+> ##### `-s <infile>`
+Specifies the name of the supermatrix. Default is `supermatrix.phy`.
+
+> ##### `-t <treefile>`
+Specifies the name of the classification tree, whose polytomies will be randomly resolved to obtain a starting tree. Default is `classification-tree.dnd`.
+
+> ##### `-i <inference tool>`
+Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`.
+
+> ##### `-b <bootstrap replicates>`
+Using an ML tool, specifies the number of bootstrap replicates.
+
+> ##### `-o <outfile>`
+Specifies the name of the output tree file. Default is `backbone.dnd`.
+
+> ##### `-x`
+Specifies that all intermediate files are to be cleaned up.
