@@ -178,3 +178,30 @@ Specifies the supermatrix file. Default is `supermatrix.phy`
 
 > ##### `-o <outfile>`
 Specifies the output tree file. Default is `chronogram.dnd`
+
+## `smrt consense`
+
+This step calculates a consensus tree over a set of Newick trees. This is typically done using the output from the previous `bbcalibrate` command, but it can equally be used with the output from the preceding commands that produce sets of Newick trees, i.e. `bbreroot` and `bbinfer`. The output of this command is a NEXUS file that uses the additional syntax for node annotations that is understood by the highly recommended tree viewer [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).
+
+#### _Optional_ arguments
+
+> ##### `-i <infile>`
+Specifies the input tree file. Default is `chronogram.dnd`
+
+> ##### `-o <outfile>`
+Specifies the output tree file (NEXUS format). Default is `consensus.nex`.
+
+> ##### `-b <burnin>`
+Specifies the _fraction_ of burnin to omit. This option necessarily only applies to sets of trees that were generated in Bayesian analyses.
+
+> ##### `-h <heights>`
+Specifies how to summarize node heights, compatible with syntax for TreeAnnotator, i.e. one of `keep`, `median`, `mean` or `ca`. Default is `ca`.
+
+> ##### `-l <limit>`
+Support threshold above which a node is included in the consensus. Default is `0.0`.
+
+> ##### `-s <fossils>`
+Specifies the fossil table file. If provided, the `FossilNames` are attached to their respective nodes, where possible.
+
+> ##### `-p`
+Flag to indicate that the support values are posterior probabilities (and should be embedded in the node annotations as such). If not provided, the support values are assumed to be bootstrap values.
