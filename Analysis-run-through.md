@@ -14,15 +14,15 @@ A typical SUPERSMART run consists at least of the steps described on this page, 
 12. `...` [cladeinfer](#smrt-cladeinfer)
 13. `...` [cladegraft](#smrt-cladegraft)
 
-The steps in a typical run are thus the execution of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. To find out how to use these subcommands when working in the environment they provide a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`. 
+The steps in a typical run are thus the execution of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. As the pipeline runs inside a UNIX-like environment, the subcommands can be chained together using a variety of different approaches. In the examples we provide simple shell scripts (though you can make these [as advanced as you want](http://www.tldp.org/LDP/abs/html/)), but many other approaches are possible, for example by calling these commands from within a programming language such as Python or R, or from within a Makefile, etc.
 
-In the descriptions below, in addition to all required arguments all _optional_ arguments are also described. For the most part these are names for input and output files. Unless you have good reasons it is probably best to go with these defaults because other subcommands downstream also assume them.
+To find out how to use these subcommands when working in the environment they provide a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`. In the descriptions below, in addition to all required arguments all _optional_ arguments are also described. For the most part these are names for input and output files. Unless you have good reasons it is probably best to go with these defaults because other subcommands downstream also assume them so you'd have to change their invocation as well.
 
 The behavior of some commands is additionally influenced by certain variables (in ALL CAPS), as described for the relevant subcommands. These variables can be specified either for your entire SUPERSMART installation, or just for a specific run. To update a variable for your entire installation, run the `smrt-config` command, which opens an editor to update the configuration file [supersmart.ini](https://github.com/naturalis/supersmart/blob/master/conf/supersmart.ini). To update a variable for a specific run, you can set it as an environment variable with the `SUPERSMART_` prefix. For example, to change the number of parallel nodes that a certain command can use to 2 (by default this is `NODES=4`), do this:
 
     export SUPERSMART_NODES=2
 
-Lastly, when running, each subcommand will issue a large stream of logging messages, which are colored in the terminal window. Green and blue messages (informational and debugging, respectively) simply inform of the progress of the analysis. Yellow warning messages indicate recoverable issues, though make sure that you understand what the messages mean. Red error messages identify serious, non-recoverable issues.
+Lastly, when running, each subcommand will issue a large stream of logging messages, which are shown colored in the terminal window. Green and blue messages (informational and debugging, respectively) simply inform of the progress of the analysis. Yellow warning messages indicate recoverable issues, though make sure that you understand what the messages mean. Red error messages identify serious, non-recoverable issues, which will only occur if something is seriously wrong.
 
 ## `smrt taxize`
 
