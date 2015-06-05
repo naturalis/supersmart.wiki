@@ -82,6 +82,21 @@ The program that we use for tree calibration, [treePL](https://github.com/blackr
 
 #VirtualBox
 
+##### My VM doesn't boot on Windows. What do I do?
+
+The symptoms of this issue are as follows:
+
+- You are on a recent Windows, such as 8.
+- `vagrant up` appears to work but SSH timeouts (or "connection reset by peer") occur
+- Booting the VM by clicking the 'Start' button in VirtualBox ends in a blank screen with an inactive cursor (`_`), possibly after clicking through a menu to select between 'Ubuntu' and 'Ubuntu advanced options'
+- **Importantly**: under VirtualBox when you click on the settings for the VM > 'General' > 'Basic' the only options for guest operating systems are 32bit.
+
+What is happening is a combination of two things, the second of which is optional:
+
+- Virtualization is disabled in your BIOS. You need to restart your computer, click F10 to get in the BIOS and make sure `Virtualization technology` is `enabled`.
+- Possibly, your Windows is using virtualization for its own ends using `Hyper-V`. This is a Windows Feature that you need to turn off in the control panel. If `Hyper-V` is not shown as a Windows Feature you can ignore this.
+
+Once these changes are made you then need to make sure that VirtualBox has the VM set as *Ubuntu (64 bit)*, under 'Setting' > 'General' > 'Basic'.
 
 ##### How do I increase resources (RAM, CPU) for my virtual machine?
 
