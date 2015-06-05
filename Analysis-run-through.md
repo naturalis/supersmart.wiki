@@ -279,3 +279,20 @@ Specifies that results from the current analysis are to be appended to previousl
 
 > ##### `-b <fraction>`
 Specifies the fraction of burnin to omit from newly generated results before appending them to existing results.
+
+## `smrt cladegraft`
+This, final, step grafts the clade-level analysis results onto the backbone topology. This results in a single, time-calibrated, ultrametric tree in NEXUS format with additional annotations as are understood by FigTree.
+
+#### _Optional_ arguments
+
+> ##### `-b <infile>`
+Specifies the name of the backbone tree file on which to graft the clades. Default is `consensus.nex`
+
+> ##### `-o <outfile>`
+Specifies the output tree file name. Default is `final.nex`
+
+> ##### `-c <clade tree>`
+Specifies the clade tree file if only grafting a single clade on the backbone.
+
+> ##### `-h <heights>`
+Specifies how to summarize the node heights in the clade trees. Values can be one of `keep`, `ca`, `median` or `mean`. Default is `ca`.
