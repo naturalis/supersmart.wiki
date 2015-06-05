@@ -15,7 +15,7 @@ where `<taxon>` is a higher taxon name, such as _Primates_.
 #### _Optional_ arguments
 
 > ##### `-o <outfile>`
-Specifies a different name for the output spreadsheet. The default is `species.tsv`.
+Specifies a different name for the output spreadsheet. The default is `species.tsv`
 
 > ##### `-e <rank>`
 Specifies to which taxonomic rank to expand the higher taxon. Typically the default, i.e. `species`, works best. In any case it has to be a taxonomic rank that is actually used by NCBI to annotate individual sequences with, so this could be below species level (e.g. a subspecies) but not above it.
@@ -27,10 +27,10 @@ This step creates a Newick tree file that represents the taxonomy for the specie
 #### _Optional_ arguments
 
 > ##### `-i <infile>`
-Specifies a different name for the species spreadsheet. Default is `species.tsv`.
+Specifies a different name for the species spreadsheet. Default is `species.tsv`
 
 > #####`-o <outfile>`
-Specifies a different name for the output tree file. Default is `classification-tree.dnd`.
+Specifies a different name for the output tree file. Default is `classification-tree.dnd`
 
 ## `smrt align`
 
@@ -39,10 +39,10 @@ This step selects and aligns all [phylota](http://phylota.net) clusters that are
 #### _Optional_ arguments
 
 > ##### `-i <infile>`
-Specifies a different name for the species spreadsheet. Default is `species.tsv`.
+Specifies a different name for the species spreadsheet. Default is `species.tsv`
 
 > ##### `-o <outfile>`
-Specifies a different name for the output index file. Default is `aligned.txt`.
+Specifies a different name for the output index file. Default is `aligned.txt`
 
 ## `smrt orthologize`
 
@@ -51,10 +51,10 @@ The alignments from the previous step consists of sets of sequences that have be
 #### _Optional_ arguments
 
 > ##### `-i <infile>`
-To specify the location of the index file from the previous step. Default is `aligned.txt`.
+To specify the location of the index file from the previous step. Default is `aligned.txt`
 
 > ##### `-o <outfile>`
-To specify the location of the output index file. Default is `merged.txt`.
+To specify the location of the output index file. Default is `merged.txt`
 
 ## `smrt bbmerge`
 
@@ -71,19 +71,19 @@ These values can be specified in two ways:
 #### _Optional_ arguments
 
 > ##### `-a <filename>`
-Specifies the index file for the orthologous clusters. Default is `merged.txt`.
+Specifies the index file for the orthologous clusters. Default is `merged.txt`
 
 > ##### `-t <filename>`
-Specifies the species spreadsheet. Default is `species.tsv`.
+Specifies the species spreadsheet. Default is `species.tsv`
 
 > ##### `-o <outfile>` 
-Specifies the supermatrix output file name. Default is `supermatrix.phy`.
+Specifies the supermatrix output file name. Default is `supermatrix.phy`
 
 > ##### `-i <taxon1,taxon2,...>`
 Specifies names of taxa present in the species spreadsheet that _must_ be included in the supermatrix, regardless their marker coverage. By default, exemplar taxa are selected algorithmically. 
 
 > ##### `-m <filename>` 
-Specifies the name for an output spreadsheet summarizing the selected exemplar taxa and markers. Default is `markers-backbone.tsv`.
+Specifies the name for an output spreadsheet summarizing the selected exemplar taxa and markers. Default is `markers-backbone.tsv`
 
 ## `smrt bbinfer`
 
@@ -97,19 +97,19 @@ We have found that the defaults for these variables work reasonably well in most
 #### _Optional_ arguments
 
 > ##### `-s <infile>`
-Specifies the name of the supermatrix. Default is `supermatrix.phy`.
+Specifies the name of the supermatrix. Default is `supermatrix.phy`
 
 > ##### `-t <treefile>`
 Specifies the name of the classification tree, whose polytomies will be randomly resolved to obtain a starting tree. Default is `classification-tree.dnd`.
 
 > ##### `-i <inference tool>`
-Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`.
+Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`
 
 > ##### `-b <bootstrap replicates>`
 Using an ML tool, specifies the number of bootstrap replicates.
 
 > ##### `-o <outfile>`
-Specifies the name of the output tree file. Default is `backbone.dnd`.
+Specifies the name of the output tree file. Default is `backbone.dnd`
 
 > ##### `-x`
 Specifies that all intermediate files are to be cleaned up.
@@ -126,16 +126,16 @@ Using either approach, the output is a Newick tree file with the rerooted tree(s
 #### _Optional_ arguments
 
 > ##### `-t <filename>`
-Specifies the species spreadsheet. Default is `species.tsv`.
+Specifies the species spreadsheet. Default is `species.tsv`
 
 > ##### `-b <filename>`
-Specifies the backbone tree file. Default is `backbone.dnd`.
+Specifies the backbone tree file. Default is `backbone.dnd`
 
 > ##### `-g <taxon1,taxon2,...>`
 Specifies outgroup taxa.
 
 > ##### `-o <outfile>`
-Specifies the output file. Default is `backbone-rerooted.dnd`.
+Specifies the output file. Default is `backbone-rerooted.dnd`
 
 > ##### `-s`
 Smooths the placement of the root along the basal branch. The approach is to select a placement that most approximates the midpoint, such that the average root-to-tip path length is approximately equal for the taxa on both sides of the root.
@@ -162,17 +162,17 @@ The location of your fossil spreadsheet must be provided on the command line, so
 
 where `<fossils>` is the name of the spreadsheet file.
 
-*Note*: Once the [FossilCalibrations.org](http://fossilcalibrations.org) project makes available either a web service API or a data dump, this step will change accordingly, presumably to a version that provides (semi-)automated fossil harvesting functionality.
+**Note**: Once the [FossilCalibrations.org](http://fossilcalibrations.org) project makes available either a [web service API](https://github.com/NESCent/FossilCalibrations/wiki/Application-Programming-Interface-%28API%29) or a data dump, this step will change accordingly, presumably to a version that provides (semi-)automated fossil harvesting functionality.
 
 #### _Optional_ arguments
 
 The following arguments may optionally be provided, _in addition to the mandatory `-f <fossils>` argument_.
 
 > ##### `-t <treefile>`
-Specifies the rerooted backbone tree file. Default is `backbone-rerooted.dnd`.
+Specifies the rerooted backbone tree file. Default is `backbone-rerooted.dnd`
 
 > ##### `-s <supermatrix>`
-Specifies the supermatrix file. Default is `supermatrix.phy`.
+Specifies the supermatrix file. Default is `supermatrix.phy`
 
 > ##### `-o <outfile>`
-Specifies the output tree file. Default is `chronogram.dnd`.
+Specifies the output tree file. Default is `chronogram.dnd`
