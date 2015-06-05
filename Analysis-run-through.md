@@ -1,6 +1,20 @@
-A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh), follow these same steps. 
+A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh), follow these same steps:
 
-The steps in a typical run are the execution of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. To find out how to use these subcommands when working in the environment they provide a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`. 
+1. `smrt` [taxize](#smrt-taxize)
+2. `...` [classify](#smrt-classify)
+3. `...` [align](#smrt-align)
+4. `...` [orthologize](#smrt-orthologize)
+5. `...` [bbmerge](#smrt-bbmerge)
+6. `...` [bbinfer](#smrt-bbinfer)
+7. `...` [bbreroot](#smrt-bbreroot)
+8. `...` [bbcalibrate](#smrt-bbcalibrate)
+9. `...` [consense](#smrt-consense)
+10. `...` [bbdecompose](#smrt-bbdecompose)
+11. `...` [clademerge](#smrt-clademerge)
+12. `...` [cladeinfer](#smrt-cladeinfer)
+13. `...` [cladegraft](#smrt-cladegraft)
+
+The steps in a typical run are thus the execution of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. To find out how to use these subcommands when working in the environment they provide a usage help message that is displayed when issuing either `smrt help <subcommand>`, or `smrt <subcommand> --help`. 
 
 In the descriptions below, in addition to all required arguments all _optional_ arguments are also described. For the most part these are names for input and output files. Unless you have good reasons it is probably best to go with these defaults because other subcommands downstream also assume them.
 
