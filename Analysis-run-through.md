@@ -205,3 +205,29 @@ Specifies the fossil table file. If provided, the `FossilNames` are attached to 
 
 > ##### `-p`
 Flag to indicate that the support values are posterior probabilities (and should be embedded in the node annotations as such). If not provided, the support values are assumed to be bootstrap values.
+
+## `smrt bbdecompose`
+
+Decomposes the backbone topology into monophyletic clades to be refined in clade-level analyses. For each of these clades, a directory named `cladeXXX` (where XXX is a unique integer) is created, in which candidate alignments are written. In addition, a tab-separated spreadsheet file - called `markers-clades.tsv` - is created that summarizes the selected markers. The selection process for these alignments is influenced by two variables:
+
+1. `CLADE_MAX_DISTANCE` specifies the maximum average pairwise uncorrected distance below which alignments are still selected (above this value they are assumed to be too saturated to be useful). Reasonable values appear to be around `0.1`, higher values would select more alignments.
+2. `CLADE_MIN_DENSITY` specifies the minimum fraction of the total species diversity of the clade above which alignments are selected. For example, a value of `0.5` selects all alignments that have sequence data for at least half of the taxa in the clade.
+
+These variables can be set using `smrt-config` or as environment variables with the `SUPERSMART_` prefix.
+
+#### _Optional_ arguments
+
+> ##### `-b <treefile>`
+Specifies the backbone tree file to decompose. Default is `consensus.nex`
+
+> ##### `-g`
+Attempt to automatically add outgroup from sister genus for each clade, if there is sufficient marker overlap between clades.
+
+> ##### `-c <treefile>`
+Specifies the classification tree used for identifying possible outgroups (i.e. in combination with the `-g` argument). Default is `classification-tree.dnd`
+
+> ##### `-a <index file>`
+Specifies the index file with all candidate alignments. Default is `aligned.txt`.
+
+> ##### `-o <outfile>`
+Specifies the name for the output tab-separated spreadsheet that summarizes the selected markers. Default is `markers-clades.tsv`
