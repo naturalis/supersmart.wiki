@@ -1,6 +1,6 @@
 A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primate](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh) follow these same steps.
 
-## `smrt taxize -i <filename>` _or_ `smrt taxize -r <taxon>`
+## `smrt taxize`
 
 This step takes either a text file with a list of species names, or a higher taxon name provided as a command line argument, and performs taxonomic name resolution. The result is a tab separated spreadsheet where each row represents a species that has been resolved, and the columns give the higher taxa (genus, family, etc.) for this species. To run taxize on a file, do as follows:
 
