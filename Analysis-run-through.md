@@ -231,3 +231,12 @@ Specifies the index file with all candidate alignments. Default is `aligned.txt`
 
 > ##### `-o <outfile>`
 Specifies the name for the output tab-separated spreadsheet that summarizes the selected markers. Default is `markers-clades.tsv`
+
+## `smrt clademerge`
+
+The clade-level analyses are performed using [*BEAST](http://bodegaphylo.wikispot.org/*BEAST_tutorial). To this end, the candidate alignments from the previous step must be merged in such a way that it is clear to which species each selected sequence belongs (as there are multiple alignments, and multiple sequences per species in each alignment). As an intermediate format, this merged data is written as richly-annotated [NeXML](http://www.nexml.org). The maximum number of alignments that is selected is specified with the `CLADE_MAX_MARKERS` variable: all alignments are sorted by decreasing taxon coverage, and then the first `CLADE_MAX_MARKERS` are included in the merged data set.
+
+#### _Optional_ arguments
+
+> ##### `-e`
+Specifies that the candidate alignments must be enriched with additional haplotypes. The number of haplotypes that is added is specified with the `CLADE_MAX_HAPLOTYPES` variable.
