@@ -216,7 +216,7 @@ Specifies the output tree file (NEXUS format). Default is `consensus.nex`.
 > ##### `-b <burnin>`
 Specifies the _fraction_ of burnin to omit. This option necessarily only applies to sets of trees that were generated in Bayesian analyses, by default this value is `0.0`, as that would apply to sets of bootstrapped trees.
 
-> ##### `-h <heights>`
+> ##### `-e <heights>`
 Specifies how to summarize node heights, compatible with syntax for TreeAnnotator, i.e. one of `keep`, `median`, `mean` or `ca`. Default is `ca`.
 
 > ##### `-l <limit>`
@@ -308,5 +308,5 @@ Specifies the output tree file name. Default is `final.nex`
 > ##### `-c <clade tree>`
 Specifies the clade tree file if only grafting a single clade on the backbone.
 
-> ##### `-h <heights>`
+> ##### `-e <heights>`
 Specifies how to summarize the node heights in the clade trees. Values can be one of `keep`, `ca`, `median` or `mean`. Default is `ca`.
