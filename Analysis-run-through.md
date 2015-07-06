@@ -72,6 +72,10 @@ Specifies a different name for the output index file. Default is `aligned.txt`
 
 The alignments from the previous step consist of sets of sequences that have been clustered, by [the PhyLoTA pipeline](http://dx.doi.org/10.1080/10635150802158688), by all-versus-all BLAST searches of the sequences that belong to an algorithmically selected higher taxonomic level (e.g. a genus or a family). PhyLoTA cannot cluster all of GenBank simply because the number of pairwise comparisons would be too large. It is of course possible that the same marker has been sequenced more broadly across such clusters (e.g. among multiple genera or families). This step therefore assesses which alignments from the previous step are orthologous with one another, and merges them. The result consists of many FASTA files, each named `clusterXXX.fa` (where XXX is a unique integer), and an index file that lists all the created FASTA files, called `merged.txt`. 
 
+Merging of orthologous clusters is influenced by the following variable:
+
+- `BACKBONE_MAX_DISTANCE` defines the threshold for the average pairwise uncorrected distance of the candidate alignment. If a candidate is more divergent than that it is omitted. Reasonable values are probably in the range of 0.05 to 0.1.
+
 #### _Optional_ arguments
 
 > ##### `-i <infile>`
@@ -82,9 +86,8 @@ To specify the location of the output index file. Default is `merged.txt`
 
 ## `smrt bbmerge`
 
-This step merges the orthologous clusters into a supermatrix in PHYLIP format. Candidate clusters to merge into the supermatrix are filtered according to the following variables:
+This step merges the orthologous clusters into a supermatrix in PHYLIP format. Candidate clusters to merge into the supermatrix are filtered according to the following variable:
 
-- `BACKBONE_MAX_DISTANCE` defines the threshold for the average pairwise uncorrected distance of the candidate alignment. If a candidate is more divergent than that it is omitted. Reasonable values are probably in the range of 0.05 to 0.1.
 - `BACKBONE_MIN_COVERAGE` defines the minimum number of alignments that every species in the supermatrix must participate in. If this value is too high, too many alignments will be concatenated and the supermatrix will become too big to handle in the next steps. Conversely, if this is too small, there will be too little transitive overlap between taxa. Reasonable values are in the range of 3 to 5.
 
 These values can be specified in two ways: 
