@@ -56,6 +56,9 @@ Specifies a different name for the species spreadsheet. Default is `species.tsv`
 > #####`-o <outfile>`
 Specifies a different name for the output tree file. Default is `classification-tree.dnd`
 
+> #####`-b`
+Removes non-binomial taxon names in the output file. Can be used to filter out unclassified taxa as e.g. Canis sp.
+
 ## `smrt align`
 
 This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the taxa in the species spreadsheet. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
