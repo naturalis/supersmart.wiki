@@ -44,6 +44,9 @@ Specifies a different name for the output spreadsheet. The default is `species.t
 > ##### `-e <rank>`
 Specifies to which taxonomic rank to expand the higher taxon. Typically the default, i.e. `species`, works best. In any case it has to be a taxonomic rank that is actually used by NCBI to annotate individual sequences with, so this could be below species level (e.g. a subspecies) but not above it.
 
+> #####`-b`
+Removes non-binomial taxon names in the output file. Can be used to filter out unclassified taxa as e.g. Canis sp.
+
 ## `smrt classify`
 
 This step creates a Newick tree file that represents the taxonomy implied by the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. 
@@ -55,9 +58,6 @@ Specifies a different name for the species spreadsheet. Default is `species.tsv`
 
 > #####`-o <outfile>`
 Specifies a different name for the output tree file. Default is `classification-tree.dnd`
-
-> #####`-b`
-Removes non-binomial taxon names in the output file. Can be used to filter out unclassified taxa as e.g. Canis sp.
 
 ## `smrt align`
 
