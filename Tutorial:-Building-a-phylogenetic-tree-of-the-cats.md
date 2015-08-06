@@ -1,4 +1,5 @@
-This step-by-step tutorial shows how to use the commands of the SUPERSMART pipeline to obtain a species tree for the family of the cats, *Felidae*. A script containing all commands for the entire analysis can be found [here](https://github.com/naturalis/supersmart/blob/master/examples/cats/workflow.sh).
+This step-by-step tutorial shows how to use the commands of the SUPERSMART pipeline to obtain a species tree for the family of the cats, *Felidae*. The cat example aims to provide an easy working example mostly with the pipeline's default parameters. More detail about the options of the available commands can be found [here](https://github.com/naturalis/supersmart/wiki/Analysis-run-through).
+A script containing all commands for the entire analysis can be found [here](https://github.com/naturalis/supersmart/blob/master/examples/cats/workflow.sh).
 
 Before we start the first step of the pipeline, it is best to create a directory where all intermediate files are stored:
 
