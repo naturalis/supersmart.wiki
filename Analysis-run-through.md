@@ -1,18 +1,17 @@
 A typical SUPERSMART run consists at least of the steps described on this page, in the order in which they are given here. The examples, such as for the [primates](https://github.com/naturalis/supersmart/blob/master/examples/primates/workflow.sh) and the [piperaceae](https://github.com/naturalis/supersmart/blob/master/examples/piperaceae/workflow.sh), follow these same steps:
 
 1. `smrt` [taxize](#smrt-taxize)
-2. `...` [classify](#smrt-classify)
-3. `...` [align](#smrt-align)
-4. `...` [orthologize](#smrt-orthologize)
-5. `...` [bbmerge](#smrt-bbmerge)
-6. `...` [bbinfer](#smrt-bbinfer)
-7. `...` [bbreroot](#smrt-bbreroot)
-8. `...` [bbcalibrate](#smrt-bbcalibrate)
-9. `...` [consense](#smrt-consense)
-10. `...` [bbdecompose](#smrt-bbdecompose)
-11. `...` [clademerge](#smrt-clademerge)
-12. `...` [cladeinfer](#smrt-cladeinfer)
-13. `...` [cladegraft](#smrt-cladegraft)
+2. `...` [align](#smrt-align)
+3. `...` [orthologize](#smrt-orthologize)
+4. `...` [bbmerge](#smrt-bbmerge)
+5. `...` [bbinfer](#smrt-bbinfer)
+6. `...` [bbreroot](#smrt-bbreroot)
+7. `...` [bbcalibrate](#smrt-bbcalibrate)
+8. `...` [consense](#smrt-consense)
+9. `...` [bbdecompose](#smrt-bbdecompose)
+10. `...` [clademerge](#smrt-clademerge)
+11. `...` [cladeinfer](#smrt-cladeinfer)
+12. `...` [cladegraft](#smrt-cladegraft)
 
 The steps in a typical run are thus the execution of subcommands of the `smrt` program. For example, the first step is the `smrt taxize` subcommand. As the pipeline runs inside a UNIX-like environment, the subcommands can be chained together using a variety of different approaches. In the examples we provide simple shell scripts (though you can make these [as advanced as you want](http://www.tldp.org/LDP/abs/html/)), but many other approaches are possible, for example by calling these commands from within a programming language such as Python or R, from within a Makefile (nice to keep track of the dependencies between steps), etc. For a first run-through, though, it makes sense to compose the commands one by one in a terminal window.
 
@@ -46,21 +45,6 @@ Specifies to which taxonomic rank to expand the higher taxon. Typically the defa
 
 > #####`-b`
 Removes non-binomial taxon names in the output file. Can be used to filter out unclassified taxa as e.g. Canis sp.
-
-## `smrt classify`
-
-This step creates a Newick tree file that represents the taxonomy implied by the species spreadsheet. As such, this tree file will have many polytomies (e.g. if more than two genera are in the same family), no branch lengths, and many unbranched internal nodes (e.g. for a monotypic genus there would be a nesting where the genus node has only a single child). This tree is used to generate starting trees. 
-
-#### _Optional_ arguments
-
-> ##### `-i <infile>`
-Specifies a different name for the species spreadsheet. Default is `species.tsv`
-
-> #####`-o <outfile>`
-Specifies a different name for the output tree file. Default is `classification-tree.dnd`
-
-> #####`-o <outformat>`
-Specifies a the output format of the tree. Possible formats are `nexus` and `newick` (the default). 
 
 ## `smrt align`
 
@@ -132,8 +116,8 @@ We have found that the defaults for these variables work reasonably well in most
 > ##### `-s <infile>`
 Specifies the name of the supermatrix. Default is `supermatrix.phy`
 
-> ##### `-t <treefile>`
-Specifies the name of the classification tree whose polytomies will be randomly resolved to obtain a starting tree. Default is `classification-tree.dnd`.
+> ##### `-t <taxafile>`
+Specifies the name of the taxa file which will be used to generate a starting tree if the inference tool is ExaML. 
 
 > ##### `-i <inference tool>`
 Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`
@@ -253,9 +237,6 @@ Specifies the backbone tree file to decompose. Default is `consensus.nex`
 
 > ##### `-g`
 Attempt to automatically add an outgroup from a sister genus for each clade, if there is sufficient marker overlap between clades.
-
-> ##### `-c <treefile>`
-Specifies the classification tree used for identifying possible outgroups (i.e. in combination with the `-g` argument). Default is `classification-tree.dnd`
 
 > ##### `-a <index file>`
 Specifies the index file with all candidate alignments. Default is `aligned.txt`.
