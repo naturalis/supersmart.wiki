@@ -80,6 +80,15 @@ The flag `--prob` ensures that posterior support values are written as probabili
 
 ![backbone](http://biovel.naturalis.nl/backbone.png "backbone")
 
+## Step 7: Decompose the backbone tree into clades: `smrt bbdecompose`
+After building the genus-level backbone, the multi-step inference procedure in SUPERSMART divides the backbone into individual clades that are then inferred independently. 
+Inputs are taxa file from step 1, the list of alignments from step 2 and the consensus tree:
+
+`smrt bbdecompose --backbone consensus.nex --alnfile aligned.txt --taxafile species.tsv`
+
+
+
+ 
 
 
 
