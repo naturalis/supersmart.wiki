@@ -71,6 +71,18 @@ The subcommand is issued as follows:
 
 Output is the file `chronogram.dnd` containing all 400 calibrated trees.
 
+## Step 7: Getting the consense backbone tree: `smrt consense`
+This command finally summarizes the posterior distribution of tree topologies (or the bootrap trees when using RaXML or ExaML for inference) into one tree. Input is the calibrated tree from the last step:
+
+`smrt consense --infile chronogram.dnd --prob`
+
+The flag `--prob` ensures that posterior support values are written as probabilities and not as fractions. The resulting tree, named `consensus.nex` by default is a single tree in Nexus format with figtree annotations (e.g. nodes are annotated with the posterior values). Shown below is the rerooted, time calibrated backbone genus-level backbone tree with posterior support values: 
+
+![backbone](http://biovel.naturalis.nl/backbone.png "backbone")
+
+
+
+
 
 
 
