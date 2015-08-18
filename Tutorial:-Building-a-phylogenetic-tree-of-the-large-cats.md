@@ -41,7 +41,12 @@ For each genus in our species list (`species.tsv`), two representatives are chos
 
 The output phylip file can be viewed with e.g. [seaview](http://doua.prabi.fr/software/seaview):
 
-![SUPERSMART](http://biovel.naturalis.nl/seaview.png "SUPERSMART")
+![supermatrix](http://biovel.naturalis.nl/seaview.png "supermatrix")
+
+The supermatrix in this example is rather small, since at most two representatives for each genus are included. Please note that the rows are labeled by the NCBI identifiers of the respective backbone species. 
+
+A second output of `smrt bbmerge` is a tab-separated table of Genbank accessions for all markers used in the supermatrix. An example is shown [here](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/markers-backbone.tsv).
+
 
 
 
