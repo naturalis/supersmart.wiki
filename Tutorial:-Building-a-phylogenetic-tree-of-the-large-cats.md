@@ -21,8 +21,31 @@ The `--binomials_only` argument lets SUPERSMART ignore non-binomial taxon names 
 By default, the output taxa table is written to the file `species.tsv`. The taxa table is simply a tab-separated file [(see here)](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/species.tsv) and can be opened with e.g. Microsoft excel. It lists all taxon names and the taxon identifier for all taxonomic ranks in the NCBI taxonomy (`NA` if a rank is not specified for a taxon).
 
 ## Step 2: Retrieving and aligning the sequences: `smrt align`
-Given the list of taxon names retrieved with [smrt taxize](#Step 1)
+The list of taxon names retrieved with [smrt taxize](#Step 1) is the only input necessary to get alignments for all species:
+
+`smrt align` --infile species.tsv
+
+After the command finished, dozens of alignment files in FASTA format are written into the working directory. Another output of the command is a file simply listing all alignment files that were written, by default called `aligned.txt`.
+
+## Step 3: Making orthologous sequence clusters: `smrt orthologize`
+The alignments obtained with [smrt align](#Step 2) can contain orthologous sequences that are distributed over multiple alignments [see here for more information](https://github.com/naturalis/supersmart/wiki/Analysis-run-through#smrt-orthologize). The following command now merges orthologous sequences into clusters using profile alignment. Input is the output from the previous step:
+
+`smrt orthologize --infile aligned.txt`
+
+Aligned clusters are now written into the working directory (you can see them with e.g. `ls *.fa`). Also a list with all cluster file names is produced, by default named `merged.txt`.
+
+## Step 4: Compiling a supermatrix with representative species: `smrt bbmerge`
+For each genus in our species list (`species.tsv`), two representatives are chosen to be included in a genus-level 'backbone' phylogeny. This step compiles the supermatrix in PHYLIP format which will be used for phylogenetic inference. Input is the list of merged alignments from the [previous step](#Step 3) and the taxa file from the [first step](#Step 1).
+
+`smrt bbmerge --alnfile merged.txt --taxafile species.tsv`
+
+The output phylip file can be viewed with e.g. [seaview](http://doua.prabi.fr/software/seaview):
+![](biovel.naturalis.nl/seaview.png)
 
 
 
-  
+
+
+
+
+
