@@ -40,7 +40,8 @@ For each genus in our species list (`species.tsv`), two representatives are chos
 `smrt bbmerge --alnfile merged.txt --taxafile species.tsv`
 
 The output phylip file can be viewed with e.g. [seaview](http://doua.prabi.fr/software/seaview):
-![](biovel.naturalis.nl/seaview.png)
+![](![supermatrix](biovel.naturalis.nl/seaview.png))
+
 
 
 
