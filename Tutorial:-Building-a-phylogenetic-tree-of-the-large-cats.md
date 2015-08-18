@@ -47,6 +47,33 @@ The supermatrix in this example is rather small, since at most two representativ
 
 A second output of `smrt bbmerge` is a tab-separated table of Genbank accessions for all markers used in the supermatrix. An example is shown [here](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/markers-backbone.tsv).
 
+## Step 5: Inferring a genus-level backbone phylogeny: `smrt bbinfer`
+
+Here we build the genus-level tree with Bayesian inference provided by [ExaBayes](http://sco.h-its.org/exelixis/web/software/exabayes/). Input is the supermatrix from [the previous step](#Step 4); we also specify ExaBayes as inference tool:
+
+`smrt bbinfer --supermatrix supermatrix.phy --inferencetool exabayes --cleanup`
+
+The `--cleanup` option removes all intermediate files produced by ExaBayes. 
+By default, this subcommand produces a tree file in newick format (by default named `backbone.dnd`) containing the posterior distribution of topologies sampled with `ExaBayes`. The trees can be viewed with e.g. [figtree](http://tree.bio.ed.ac.uk/software/figtree/). Please note that this tree consists of 400 distinct topologies and a `burn-in` fraction is not omitted yet. It is therefore better to investigate the consensus tree [that will be produced in step 8](#Step 8).
+
+## Step 6: Getting the basal topology right: `smrt bbreroot`
+Since the trees from the ExaBayes inference are unrooted, this step applies the correct rooting to all backbone topologies in file `backbone.dnd`. In this case, rerooting is straightforward since the Lynx were specified as an outgroup [in the first step](#Step 1). `smrt bbreroot` takes the backbone tree, the taxafile and the name of the outgroup:
+
+`smrt bbreroot --backbone backbone.dnd --taxafile species.tsv --smooth`
+
+The `smooth argument` adjusts the root position such that the taxa on both side of the root are approximately equidistant from the root. By default, a file `backbone-rerooted.dnd` which contains all rerooted trees is produced.
+
+## Step 7: Calibrating the backbone tree: `smrt bbcalibrate`
+If there is fossil data available, SUPERSMART offers the possibility to calibrate the backbone tree using a penalized likelihood approach implemented in [treePL](https://github.com/blackrim/treePL). For calibration, a file with fossil calibration points is required that is in a format modeled after the [Proteus database](http://eflower.myspecies.info/proteus). This example uses the fossil file [here](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/fossils.tsv) which only has a single calibration point constraining the root node.
+The subcommand is issued as follows:
+
+`smrt bbcalibrate --tree backbone-rerooted.dnd --supermatrix supermatrix.phy -f fossils.tsv` 
+
+Output is the file `chronogram.dnd` containing all 400 calibrated trees.
+
+
+
+
 
 
 
