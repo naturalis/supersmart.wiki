@@ -17,13 +17,13 @@ The taxa table is obtained by using the `-r` argument to specify the two familie
 
 `smrt taxize --root_taxa Pantherinae,Lynx  --binomials_only`
 
-The `--binomials_only` argument lets SUPERSMART ignore non-binomial taxon names such as `Felis sp. NG192`. Note that you can also use the short forms `-r` and `-b` for the arguments `root_taxa` and `binomials_only`, respectively. All possible options for the subcommand can be viewed by issuing `smrt taxize --help`.
+The `--binomials_only` flag lets SUPERSMART ignore non-binomial taxon names such as `Felis sp. NG192`. Note that you can also use the short forms `-r` and `-b` for the arguments `root_taxa` and `binomials_only`, respectively. All possible options for the subcommand can be viewed by issuing `smrt taxize --help`.
 By default, the output taxa table is written to the file `species.tsv`. The taxa table is simply a tab-separated file [(see here)](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/species.tsv) and can be opened with e.g. Microsoft excel. It lists all taxon names and the taxon identifier for all taxonomic ranks in the NCBI taxonomy (`NA` if a rank is not specified for a taxon).
 
 ## Step 2: Retrieving and aligning the sequences: `smrt align`
 The list of taxon names retrieved with [smrt taxize](#Step 1) is the only input necessary to get alignments for all species:
 
-`smrt align` --infile species.tsv
+`smrt align --infile species.tsv`
 
 After the command finished, dozens of alignment files in FASTA format are written into the working directory. Another output of the command is a file simply listing all alignment files that were written, by default called `aligned.txt`.
 
