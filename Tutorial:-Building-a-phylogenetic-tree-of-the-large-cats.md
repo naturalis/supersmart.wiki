@@ -86,6 +86,9 @@ Inputs are taxa file from step 1, the list of alignments from step 2 and the con
 
 `smrt bbdecompose --backbone consensus.nex --alnfile aligned.txt --taxafile species.tsv`
 
+For each clade that the backbone is decomposed into, a new directory is created. In htis small example, two clades, representing in- and outgroup, respectively, are extracted into the directories `clade1/` and `clade2/`. The clade directories contain the alignemnts that will be used for inference of the individual clade trees. 
+
+## Step 8: Compile a molecular data set for each clade: `smrt clademerge`
 
 
  
