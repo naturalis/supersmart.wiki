@@ -1,4 +1,4 @@
-This step-by-step tutorial shows how to use the commands of the SUPERSMART pipeline to obtain a species tree for the subfamily of the large cats, *Pantherinae*. The example aims to provide an easy walk-through showing the in- and output of each pipeline step. This is done mostly with the pipeline's default parameters. A more detailed description of the available commands can be found [here](https://github.com/naturalis/supersmart/wiki/Analysis-run-through).
+This step-by-step tutorial shows how to use the commands of the SUPERSMART pipeline to obtain a species tree for the subfamily of the large cats, *Pantherinae*. Due to the modest amount of species belonging to the *Pantherinae*, this example workflow can be executed in reasonable on desktop and laptop computers. The example aims to provide an easy walk-through showing the in- and output of each pipeline step. This is done mostly with the pipeline's default parameters. A more detailed description of the available commands can be found [here](https://github.com/naturalis/supersmart/wiki/Analysis-run-through).
 
 A script containing all commands for the example shown here can be found [here](https://github.com/naturalis/supersmart/blob/master/examples/pantherinae/workflow.sh).
 
@@ -89,7 +89,6 @@ Inputs are taxa file from step 1, the list of alignments from step 2 and the con
 
 
  
-
 
 
 
