@@ -3,8 +3,8 @@
 The SUPERSMART pipeline requires many different software and analysis tools, of which some of them are not trivial to install. Therefore, SUPERSMART and all its dependencies can be installed automatically as a virtual research environment, downloadable as a *virtual machine*. One can think of a virtual machine as a *guest* computer with its own operating system, which is running on and is accessible from your *host* computer. This ensures that SUPERSMART always runs under similar conditions, regardless of the operating system (e.g. Windows, Linux, MacOS) you are running the guest on.
 
 To run SUPERSMART on its virtual machine, two prerequisites are necessary:
-* **VirtualBox**, freely available at [www.virtualbox.com](www.virtualbox.com)
-* **vagrant**, freely available at [www.vagrantup.com](www.vagrantup.com)
+* **VirtualBox**, freely available at [www.virtualbox.org](http://www.virtualbox.org)
+* **vagrant**, freely available at [www.vagrantup.com](http://www.vagrantup.com)
 
 Once you have installed the newest versions of VirtualBox and Vagrant, you can proceed to install the ready-made virtual machine.
 
