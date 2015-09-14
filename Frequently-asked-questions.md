@@ -80,6 +80,12 @@ The `smrt align` step takes as an optional, additional argument (-d or --dirname
 
 The program that we use for tree calibration, [treePL](https://github.com/blackrim/treePL), is quite sensitive to the combinations of calibration points (i.e. fossils) that you feed into it: under some hard to predict circumstances the optimizer fails to arrive at good starting values after ten attempts. In these cases, some other combination of calibration points (e.g. fewer) is likely to work. Try removing some points from the fossil table and re-run `smrt bbcalibrate`.
 
+## Cladegraft
+
+##### I get a fatal error: `Something goes wrong here: MRCA of exemplar species [...] in backbone is the backbone root!`
+
+We have observed this error in the following case: a list of taxa - instead of a single root taxon - was specified at the start of the pipeline, and each taxon in that list belonged to its own genus (either because they were selected as such, or they were monotypic). These conditions defeat the two-step approach for tree inference using a backbone of exemplars on which genus-level clades are expanded further in the second step, because now the backbone and the single clade that the algorithm selects for expansion span the same taxa. It is not obvious what the pipeline is supposed to do in this case. If you encounter this situation as a user you have two options: either you prefer the backbone, which is calibrated using treePL but inferred using a less sophisticated algorithm, or the result for the single clade, which is inferred using *BEAST and scaled to the same depth as the backbone, but not calibrated. The former result, the backbone, is by default the file `consensus.nex`, the latter result is the file `clade0/clade0-consensus.dnd`.
+
 #VirtualBox
 
 ##### My VM doesn't boot on Windows. What do I do?
