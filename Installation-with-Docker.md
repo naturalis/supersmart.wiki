@@ -1,3 +1,10 @@
-[Windows/Macos](#winmac)
+[Windows/OSX](#Windows/OSX)
 
-[Debian-based linux distributions](#linux)
+[Linux](#Linux)
+
+
+#### Windows/OSX
+
+
+#### Linux
+
