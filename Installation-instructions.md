@@ -57,7 +57,7 @@ Logging onto the virtual host, you will see a different command prompt, giving t
 SUPERSMART v0.1.22 - 2f48494721 ~ $
 ```
 
-From now on, the three SUPERSMART main commands *smrt*, *smrt-utils* and *smrt-config* are available.
+From now on, the three SUPERSMART main commands **smrt**, **smrt-utils** and **smrt-config** are available.
 
 ### Logging into the guest machine on WINDOWS
 
