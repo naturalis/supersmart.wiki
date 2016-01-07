@@ -57,7 +57,8 @@ Logging onto the virtual host, you will see a different command prompt, giving t
 SUPERSMART v0.1.22 - 2f48494721 ~ $
 ```
 
-From now on, the three SUPERSMART main commands **smrt**, **smrt-utils** and **smrt-config** are available.
+Now, the pipeline commands **smrt**, **smrt-utils** and **smrt-config** are available. 
+We describe in detail how to use these commands in an [analysis-run-through](https://github.com/naturalis/supersmart/wiki/Analysis-run-through) and with an [example](https://github.com/naturalis/supersmart/wiki/Tutorial:-Building-a-phylogenetic-tree-of-the-large-cats).
 
 ### Logging into the guest machine on WINDOWS
 
