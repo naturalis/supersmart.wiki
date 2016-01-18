@@ -4,10 +4,7 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
 
 [Windows/OSX](#Windows/OSX)
 
-
 [Linux](#Linux)
-
-[HPC infrastructures](#HPC-infrastructures)
 
 #### Windows/OSX
 1. Download and install [Kitematic](https://kitematic.com/), the graphical user interface for running Docker apps.
@@ -19,5 +16,5 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
 5. Now the commands `smrt`, `smrt-config` and `smrt utils` are available in the terminal. `smrt --help` will give you an overview of subcommands available. For information on how to use the SUPERSMART commands, please refer to the [analysis-run-through](https://github.com/naturalis/supersmart/wiki/Analysis-run-through) and to the [examples](https://github.com/naturalis/supersmart/wiki/Tutorial:-Building-a-phylogenetic-tree-of-the-large-cats). 
 
  
-#### Linux
+## Linux
 
