@@ -11,7 +11,7 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
 
 #### Windows/OSX
 1. Download and install [Kitematic](https://kitematic.com/), the graphical user interface for running Docker apps.
-2. Open **Kitematic** and, as in an *App-store*, you will see several software tools available for download. In the search field at the top of the window, enter *supersmart*:
+2. Open **Kitematic** and you will see several software tools available for download (as in an *app store*). In the search field at the top of the window, enter *supersmart*:
 ![Searching for supersmart in Kitematic](https://raw.githubusercontent.com/naturalis/supersmart/gh-pages/images/kitematic-1.png)
 
 
