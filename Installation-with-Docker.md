@@ -16,6 +16,7 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
 ![Searching for supersmart in Kitematic](https://raw.githubusercontent.com/naturalis/supersmart/gh-pages/images/kitematic-2.png)
 
 This will open a terminal window in which the virtual environment is running.
+
 5. Now the commands `smrt`, `smrt-config` and `smrt utils` are available in the terminal. `smrt --help` will give you an overview of subcommands available. For information on how to use the SUPERSMART commands, please refer to the [analysis-run-through](https://github.com/naturalis/supersmart/wiki/Analysis-run-through) and to the [examples](https://github.com/naturalis/supersmart/wiki/Tutorial:-Building-a-phylogenetic-tree-of-the-large-cats). 
 
  
