@@ -2,13 +2,13 @@ To offer a complete solution for data mining, tree inference and dating etc, the
 these tools as a prerequisite, SUPERSMART runs as a *virtual research environment*, powered by [Docker](www.docker.io). This ensures an easy installation with just a few clicks or commands. Here we give detailed installation instructions for different operating systems.
 
 
-[Windows/OSX](#Windows/OSX)
+[Windows/OSX](#windowsosx)
 
-[Linux](#Linux)
+[Linux](#linux)
 
-#### Windows/OSX
+## Windows/OSX
 1. Download and install [Kitematic](https://kitematic.com/), the graphical user interface for running Docker apps.
-2. Open **Kitematic** and you will see several software tools available for download (as in an *app store*). In the search field at the top of the window, enter *supersmart*:
+2. Open **Kitematic** and you will see several software tools available for download (Kitematic looks somewhat similar to an *app store*). In the search field at the top of the window, enter *supersmart*:
 ![Searching for supersmart in Kitematic](https://raw.githubusercontent.com/naturalis/supersmart/gh-pages/images/kitematic-1.png)
 
 3. Click on **Create** to download SUPERSMART. Note that several gigabytes will be downloaded, so this may take a while.
