@@ -18,3 +18,6 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
  
 ## Linux
 
+### Debian based distributions
+
+### Other linux distributions
