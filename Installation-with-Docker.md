@@ -14,6 +14,10 @@ these tools as a prerequisite, SUPERSMART runs as a *virtual research environmen
 2. Open **Kitematic** and you will see several software tools available for download (as in an *app store*). In the search field at the top of the window, enter *supersmart*:
 ![Searching for supersmart in Kitematic](https://raw.githubusercontent.com/naturalis/supersmart/gh-pages/images/kitematic-1.png)
 
+3. Click on **Create** to download SUPERSMART. Note that several gigabytes will be downloaded, so this may take a while.
+4. You can now see SUPERSMART in the **Containers** panel on the left hand. Select the SUPERSMART container and click on the **Exec** symbol in the top panel to start the SUPERSMART environment. This opens a terminal window in which the virtual environment is running.
+5. Now the commands `smrt`, `smrt-config` and `smrt utils` are available in the terminal. `smrt --help` will give you an overview of subcommands available. For information on how to use the SUPERSMART commands, please refer to the [analysis-run-through](https://github.com/naturalis/supersmart/wiki/Analysis-run-through) and to the [examples](https://github.com/naturalis/supersmart/wiki/Tutorial:-Building-a-phylogenetic-tree-of-the-large-cats). 
 
+ 
 #### Linux
 
