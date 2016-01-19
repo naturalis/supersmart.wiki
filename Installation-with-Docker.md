@@ -19,7 +19,8 @@ This will open a terminal window in which the virtual environment is running.
 
 *   Now the commands `smrt`, `smrt-config` and `smrt utils` are available in the terminal. `smrt --help` will give you an overview of subcommands available. For information on how to use the SUPERSMART commands, please refer to the [analysis-run-through](https://github.com/naturalis/supersmart/wiki/Analysis-run-through) and to the [examples](https://github.com/naturalis/supersmart/wiki/Tutorial:-Building-a-phylogenetic-tree-of-the-large-cats). 
 
- 
+*   Files created within the `/shared/` directory on the SUPERSMART **virtual research environment** (i.e. the Docker virtual machine), can be accessed from your computer. To specify the directory which maps to the `/shared/` directory on the virtual host, select on *Settings* -> *Volumes* in the right panel in Kitematic, and then click *change*. A file dialog will let you chose a folder which is the interface to the SUPERSMART environment.
+
 ## Linux
 
 ### Debian based distributions
