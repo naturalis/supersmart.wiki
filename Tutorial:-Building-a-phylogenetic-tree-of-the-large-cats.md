@@ -96,9 +96,17 @@ Since each clade is inferred independently, a separate data set of orthologous s
 All output files are written into the respective clade directories. Additionaly, tables with marker accessions for the species each clade are produced (e.g. `markers-clade1.tsv` in directory `clade1`).
 
 ## Step 9: Inferring trees for all clades: `smrt cladeinfer`
-All clade trees are inferred using [*BEAST](http://beast.bio.ed.ac.uk/). Most important parameter is the number of generations that `*BEAST` will sample (parameter `ngens`), such that the algorithm will converge to a valid posterior distribution of output trees. This very much depends on the size of clades and the amount of available data. In the past, we had good results with `--ngens 30000000`. Note that SUPERSMART does not check for convergence of the individual `*BEAST` runs,  please refer to the [*BEAST website](http://beast.bio.ed.ac.uk/) on information on how to do this manually. For demonstrating purposes, we will now inly use 100000 generations:
+All clade trees are inferred using [*BEAST](http://beast.bio.ed.ac.uk/). Most important parameter is the number of generations that `*BEAST` will sample (parameter `ngens`), such that the algorithm will converge to a valid posterior distribution of output trees. This very much depends on the size of clades and the amount of available data. In the past, we had good results with `--ngens 30000000`. Note that SUPERSMART does not check for convergence of the individual `*BEAST` runs,  please refer to the [*BEAST website](http://beast.bio.ed.ac.uk/) on information on how to do this manually. For demonstrating purposes, we will now inly use 100000 generations, which won't take too long:
 
 `smrt cladeinfer --ngens 100000`
+
+## Step 9: Combining backbone- and clade trees: `smrt cladegraft`
+This step finally produces the final dated, species level phylogeny. Input is the backbone consnsus tree:
+
+`smrt cladegraft --backbone consensus.nex`
+
+By issuing this command, a consensus tree for each clade is produced and _grafted_ onto the backbone phylogenies. All clade depth are scaled according to the ages of the exemplar species in the backbone tree, so the result will be also an ultrametric tree.
+
 
 
 
