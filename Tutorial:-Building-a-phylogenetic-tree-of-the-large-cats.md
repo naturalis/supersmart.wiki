@@ -100,7 +100,7 @@ All clade trees are inferred using [*BEAST](http://beast.bio.ed.ac.uk/). Most im
 
 `smrt cladeinfer --ngens 100000`
 
-## Step 9: Combining backbone- and clade trees: `smrt cladegraft`
+## Step 10: Combining backbone- and clade trees: `smrt cladegraft`
 This step finally produces the final dated, species level phylogeny. Input is the backbone consnsus tree:
 
 `smrt cladegraft --backbone consensus.nex`
