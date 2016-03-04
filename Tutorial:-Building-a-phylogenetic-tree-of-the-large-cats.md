@@ -106,7 +106,11 @@ This step finally produces the final dated, species level phylogeny. Input is th
 `smrt cladegraft --backbone consensus.nex`
 
 By issuing this command, a consensus tree for each clade is produced and _grafted_ onto the backbone phylogenies. All clade depth are scaled according to the ages of the exemplar species in the backbone tree, so the result will be also an ultrametric tree.
+Output of this subcommand is the file `final.nex` in Figtree/NEXUS format. 
 
+## Further analysis / helper tools
+Phylogenetic studies usually require some additional analysis of the phylogeny produced. To this end, SUPERSMART ships with several _helper_ tools for e.g. identifier mapping, format conversion, tree plotting, adding custom sequences to the database, tip pruning, ...
+All available `smrt-utils` commands are shown by issuing `smrt-utils --help`.
 
 
 
