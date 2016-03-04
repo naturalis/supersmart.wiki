@@ -86,16 +86,17 @@ Inputs are taxa file from step 1, the list of alignments from step 2 and the con
 
 `smrt bbdecompose --backbone consensus.nex --alnfile aligned.txt --taxafile species.tsv`
 
-For each clade that the backbone is decomposed into, a new directory is created. In htis small example, two clades, representing in- and outgroup, respectively, are extracted into the directories `clade1/` and `clade2/`. The clade directories contain the alignemnts that will be used for inference of the individual clade trees. 
+For each clade that the backbone is decomposed into, a new directory is created. In this small example, two clades, representing in- and outgroup, respectively, are extracted into the directories `clade0/` and `clade1/`. The clade directories contain the alignemnts that will be used for inference of the individual clade trees. Also, a `taxa file` named `species.tsv` is created within each clade directory, reporting the species names and identifiers for each clade.
 
 ## Step 8: Compile a molecular data set for each clade: `smrt clademerge`
+Since each clade is inferred independently, a separate data set of orthologous sequences for each clade is required. Similar to `smrt orthologize`, `smrt clademerge` creates these clusters of orthologous sequences, in each clade directory. For each clade, the sequence clusters are written to a file in `xml` format that will be the input for `*BEAST` in the next step. Further, with `smrt clademerge` it is possible to include additional haplotypes from the original alignments using the `--enrich` flag. By _haplotypes_, we mean different sequences of the same marker for the same species (i.e. different _individuals_). Haplotypes provide valuable information for the divergence time estimation using the coalescence method of `*BEAST`. The following command produces `*BEAST` input files for each clade: 
 
+`smrt clademerge --enrich`
 
- 
+All output files are written into the respective clade directories. Additionaly, tables with marker accessions for the species each clade are produced (e.g. `markers-clade1.tsv` in directory `clade1`).
 
-
-
-
+## Step 7: Inferring trees for all clades: `smrt cladeinfer`
+All clade trees are inferred using [*BEAST](http://beast.bio.ed.ac.uk/) 
 
 
 
