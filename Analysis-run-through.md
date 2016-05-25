@@ -55,8 +55,11 @@ This step selects and aligns all [phylota](http://phylota.net) clusters that are
 > ##### `-i <infile>`
 Specifies a different name for the species spreadsheet. Default is `species.tsv`
 
-> ##### `-o <outfile>`
-Specifies a different name for the output index file. Default is `aligned.txt`
+> ##### `-o <outdir>`
+Specifies a different name for the output directory containing the alignments. Default is `alignments/`
+
+> ##### `-z <zip>`
+Specifies whether the output directory should be compressed in a zip archive.
 
 ## `smrt orthologize`
 
@@ -71,8 +74,12 @@ Merging of orthologous clusters is influenced by the following variable:
 > ##### `-i <infile>`
 To specify the location of the index file from the previous step. Default is `aligned.txt`
 
-> ##### `-o <outfile>`
-To specify the location of the output index file. Default is `merged.txt`
+> ##### `-o <outdir>`
+Specifies a different name for the output directory containing the alignments. Default is `clusters/`
+
+> ##### `-z <zip>`
+Specifies whether the output directory should be compressed in a zip archive.
+
 
 ## `smrt bbmerge`
 
@@ -87,8 +94,8 @@ These values can be specified in two ways:
 
 #### _Optional_ arguments
 
-> ##### `-a <filename>`
-Specifies the index file for the orthologous clusters. Default is `merged.txt`
+> ##### `-i <dirname>`
+Specifies the directory or zip file containing merged alignments. Default is `clusters/`
 
 > ##### `-t <filename>`
 Specifies the species spreadsheet. Default is `species.tsv`
@@ -101,6 +108,9 @@ Specifies names of taxa present in the species spreadsheet that _must_ be includ
 
 > ##### `-m <filename>` 
 Specifies the name for an output spreadsheet summarizing the selected exemplar taxa and markers. Default is `markers-backbone.tsv`
+
+> ##### `-e <number>` 
+Specifies the number of exemplar species per genus. Defaults to 2. Set to -1 to include all species in genera.
 
 ## `smrt bbinfer`
 
@@ -116,11 +126,17 @@ We have found that the defaults for these variables work reasonably well in most
 > ##### `-s <infile>`
 Specifies the name of the supermatrix. Default is `supermatrix.phy`
 
+> ##### `-i <inference tool>`
+Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`
+
 > ##### `-t <taxafile>`
 Specifies the name of the taxa file which will be used to generate a starting tree if the inference tool is ExaML. 
 
-> ##### `-i <inference tool>`
-Specifies the name of the inference tool to use. Can be one of `examl`, `raxml` or `exabayes`
+> ##### `-k <starting tree>`
+Specifies a starting tree if the inference tool is ExaML.
+
+> ##### `-m <random start>`
+Lets the ML search start from a random tree if the inference tool is ExaML.
 
 > ##### `-b <bootstrap replicates>`
 Using an ML tool, specifies the number of bootstrap replicates.
