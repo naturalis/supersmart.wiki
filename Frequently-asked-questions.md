@@ -68,7 +68,7 @@ when it comes to species level e.g.
 
 `ERROR: http://taxosaurus.org/submit?query=Acanthocereus_pentagonus%20 - 500 Can't connect to taxosaurus.org:80 (timeout)`.
 
-You will notice also that you are unable to connect to www.taxosaurus.org. 
+You will also notice that you are unable to connect to www.taxosaurus.org. 
 What you can do is to check regularly the connection to this site. As soon as the connection is restored you will be 
 able to use this command again. Fortunately this issue may last only a few days and is quite rare to happen.
 
