@@ -55,6 +55,20 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly. _If this happens for every single name your are attempting to resolve there must be something more serious going on: probably a bad network configuration on your VM or your host._
 
+##### Prune command utility is not working when pruning specific species.
+
+This error is correlated with the previous one.
+
+Although you might be able to prune a whole genus e.g. 'smrt-utils prunetree -t final.nex -g Acanthocereus -f figtree'
+when it comes to species level e.g. 'smrt-utils prunetree -t final.nex -g Acanthocereus_pentagonus -f figtree' you will get the same error as before :
+
+ERROR: http://taxosaurus.org/submit?query=Acanthocereus_pentagonus%20 - 500 Can't connect to taxosaurus.org:80 (timeout).
+
+You will notice also that you are unable to connect to www.taxosaurus.org. 
+What you can do is to check regularly the connection to this site. As soon as the connection is restored you will be 
+able to use this command again. Fortunately this issue may last only a few days and is quite rare to happen.
+
+
 ## Align
 
 ##### I am getting "out of memory" errors during `smrt align`. What do I do?
