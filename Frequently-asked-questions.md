@@ -61,7 +61,7 @@ Unfortunately, there is very little we can do about that on our end other than r
 
 This error is correlated with the previous one.
 
-Although you might be able to prune a whole genus e.g. 'smrt-utils prunetree -t final.nex -g Acanthocereus -f figtree'
+Although you might be able to prune a whole genus e.g.    'smrt-utils prunetree -t final.nex -g Acanthocereus -f figtree'    
 when it comes to species level e.g. 'smrt-utils prunetree -t final.nex -g Acanthocereus_pentagonus -f figtree' you will get the same error as before :
 
 ERROR: http://taxosaurus.org/submit?query=Acanthocereus_pentagonus%20 - 500 Can't connect to taxosaurus.org:80 (timeout).
