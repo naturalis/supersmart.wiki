@@ -55,6 +55,8 @@ The `smrt taxize` command connects to a remote web service called [TaxoSaurus](h
 
 Unfortunately, there is very little we can do about that on our end other than re-run `smrt taxize`. Luckily the command runs fairly quickly. _If this happens for every single name your are attempting to resolve there must be something more serious going on: probably a bad network configuration on your VM or your host._
 
+## smrt-utils prunetree
+
 ##### Prune command utility is not working when pruning specific species.
 
 This error is correlated with the previous one.
