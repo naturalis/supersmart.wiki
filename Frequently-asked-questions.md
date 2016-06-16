@@ -59,7 +59,7 @@ Unfortunately, there is very little we can do about that on our end other than r
 
 ##### Prune command utility is not working when pruning specific species.
 
-This error is correlated with the previous one.
+This error is correlated to the previous one.
 
 Although you might be able to prune a whole genus e.g. 
 `smrt-utils prunetree -t final.nex -g Acanthocereus`    
