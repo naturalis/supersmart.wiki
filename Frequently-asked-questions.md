@@ -2,7 +2,7 @@
 **[smrt](#smrt)**   
 **[VirtualBox](#virtualbox)**   
 **[Vagrant](#vagrant)**   
-**[Miscellaneous](#miscellaneous)
+**[Miscellaneous](#miscellaneous)**
 
 # `smrt`
 
@@ -205,4 +205,4 @@ are specifically related to `vagrant` commands, such as launching and shutting d
 
 SUPERSMART has been published in (http://sysbio.oxfordjournals.org/content/early/2016/10/13/sysbio.syw066)[Systematic Biology] and can be cited as follows:
 
-Antonelli A., Hettling H., Condamine F.L., Vos, K. Nilsson R.H., Sanderson, M.J., Sauquet, H., Scharn, R., Silvestro, D., Töpel, M., Bacon, C.D., Oxelman, B. Vos, R.A. 2016. Toward a Self-Updating Platform for Estimating Rates of Speciation and Migration, Ages, and Relationships of Taxa Systematic Biology first published online September 10, 2016, (http://dx.doi.org/10.1093/sysbio/syw066)[doi:10.1093/sysbio/syw066]
+Antonelli A., Hettling H., Condamine F.L., Vos, K. Nilsson R.H., Sanderson, M.J., Sauquet, H., Scharn, R., Silvestro, D., Töpel, M., Bacon, C.D., Oxelman, B. Vos, R.A. 2016. Toward a Self-Updating Platform for Estimating Rates of Speciation and Migration, Ages, and Relationships of Taxa. _Systematic Biology_ first published online September 10, 2016, (http://dx.doi.org/10.1093/sysbio/syw066)[doi:10.1093/sysbio/syw066]
