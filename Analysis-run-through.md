@@ -51,7 +51,7 @@ Also includes taxa of ranks higher than species to the output spreadsheet.
 
 ## `smrt align`
 
-This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the taxa in the species spreadsheet. During this step, many FASTA files are produced, as well as an index file called `aligned.txt`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
+This step selects and aligns all [phylota](http://phylota.net) clusters that are relevant for the taxa in the species spreadsheet. During this step, many FASTA files are produced and placed in a directory called `alignments`. The FASTA files are named after the phylota cluster they are based on, so the name consists of `<seed gi>-<MRCA taxon ID>-<cluster ID>-<cluster type>.fa`.
 
 #### _Optional_ arguments
 
@@ -74,8 +74,8 @@ Merging of orthologous clusters is influenced by the following variable:
 
 #### _Optional_ arguments
 
-> ##### `-i <infile>`
-To specify the location of the index file from the previous step. Default is `aligned.txt`
+> ##### `-i <dirname>`
+To specify the location of the alignments directory from the previous step. Default is `alignments/`
 
 > ##### `-o <outdir>`
 Specifies a different name for the output directory containing the alignments. Default is `clusters/`
